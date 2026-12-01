@@ -1,0 +1,14 @@
+[
+  {"feature": "admin_test", "description": "Connection test from the Admin Portal", "tier": "bulk", "max_tokens": 1024, "effort": "low", "fallbacks": true},
+  {"feature": "cv_parse", "description": "Extract a structured Candidate Profile from a CV", "tier": "bulk", "max_tokens": 16000, "effort": "medium", "fallbacks": true},
+  {"feature": "job_parse", "description": "Turn pasted job text into a structured posting", "tier": "bulk", "max_tokens": 8000, "effort": "low", "fallbacks": true},
+  {"feature": "job_analysis", "description": "Must-have vs nice-to-have, red flags, should-I-apply", "tier": "bulk", "max_tokens": 8000, "effort": "medium", "fallbacks": true},
+  {"feature": "career_insights", "description": "Strengths, gaps and learning path", "tier": "writing", "max_tokens": 12000, "effort": "medium", "fallbacks": true},
+  {"feature": "ats_suggestions", "description": "ATS improvement suggestions for a CV against a job", "tier": "bulk", "max_tokens": 8000, "effort": "medium", "fallbacks": true},
+  {"feature": "cv_tailor", "description": "Tailor the CV to a job using only real experience", "tier": "writing", "max_tokens": 16000, "effort": "high", "fallbacks": true},
+  {"feature": "cover_letter", "description": "Write a cover letter grounded in the profile", "tier": "writing", "max_tokens": 8000, "effort": "high", "fallbacks": true},
+  {"feature": "fact_check", "description": "Hallucination guard: check generated text against the profile", "tier": "bulk", "max_tokens": 8000, "effort": "low", "fallbacks": true},
+  {"feature": "email_draft", "description": "Draft a recruiter email", "tier": "writing", "max_tokens": 6000, "effort": "medium", "fallbacks": true},
+  {"feature": "follow_up_draft", "description": "Draft a follow-up email", "tier": "writing", "max_tokens": 4000, "effort": "medium", "fallbacks": true},
+  {"feature": "interview_prep", "description": "Likely questions and STAR answers", "tier": "writing", "max_tokens": 16000, "effort": "high", "fallbacks": true}
+]

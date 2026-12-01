@@ -1,0 +1,62 @@
+[
+  {
+    "key": "admin_test",
+    "description": "Connection test",
+    "system_file": "admin_test.system.md",
+    "user_file": "admin_test.user.md"
+  },
+  {
+    "key": "cv_parse",
+    "description": "Extract a structured Candidate Profile from CV text",
+    "system_file": "cv_parse.system.md",
+    "user_file": "cv_parse.user.md"
+  },
+  {
+    "key": "job_parse",
+    "description": "Turn pasted job text into a structured posting",
+    "system_file": "job_parse.system.md",
+    "user_file": "job_parse.user.md"
+  },
+  {
+    "key": "job_analysis",
+    "description": "Must-have vs nice-to-have, red flags and a should-I-apply verdict",
+    "system_file": "job_analysis.system.md",
+    "user_file": "job_analysis.user.md"
+  },
+  {
+    "key": "cv_tailor",
+    "description": "Tailor the CV to a job using only real profile facts",
+    "system_file": "cv_tailor.system.md",
+    "user_file": "cv_tailor.user.md"
+  },
+  {
+    "key": "cover_letter",
+    "description": "Cover letter grounded in the profile",
+    "system_file": "cover_letter.system.md",
+    "user_file": "cover_letter.user.md"
+  },
+  {
+    "key": "fact_check",
+    "description": "Hallucination guard: flag generated claims the profile does not support",
+    "system_file": "fact_check.system.md",
+    "user_file": "fact_check.user.md"
+  },
+  {
+    "key": "ats_suggestions",
+    "description": "ATS improvement suggestions for a CV",
+    "system_file": "ats_suggestions.system.md",
+    "user_file": "ats_suggestions.user.md"
+  },
+  {
+    "key": "email_draft",
+    "description": "Application email to a recruiter or hiring manager",
+    "system_file": "email_draft.system.md",
+    "user_file": "email_draft.user.md"
+  },
+  {
+    "key": "follow_up_draft",
+    "description": "Polite follow-up on an application",
+    "system_file": "follow_up_draft.system.md",
+    "user_file": "follow_up_draft.user.md"
+  }
+]

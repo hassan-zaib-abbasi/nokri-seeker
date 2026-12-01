@@ -1,0 +1,8 @@
+{
+  "person": {"full_name": "Ayesha Siddiqui", "email": "ayesha@example.com", "phone": "+92 300 0000000", "location": "Lahore, Pakistan"},
+  "recipient": {"name": "Hiring Manager", "company": "Acme Remote"},
+  "date": "1 October 2026",
+  "greeting": "Dear Hiring Manager,",
+  "paragraphs": ["I am applying for the Senior Backend Engineer role.", "At PayFast I led the migration of our payments API to FastAPI."],
+  "closing": "Kind regards,"
+}

@@ -1,0 +1,59 @@
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: A4; margin: 1.5cm 1.7cm; }
+  body { font-family: Helvetica, Arial, sans-serif; font-size: 9.5pt; color: #1f2937; line-height: 1.4; }
+  .name { font-size: 24pt; font-weight: bold; color: #1f3a8c; }
+  .headline { font-size: 11pt; color: #e0921a; font-weight: bold; margin-bottom: 4pt; }
+  .contact { font-size: 8.5pt; color: #4b5563; }
+  h2 { font-size: 10.5pt; color: #1f3a8c; text-transform: uppercase; letter-spacing: 1.2pt;
+       border-bottom: 2px solid #f5a623; padding-bottom: 2pt; margin: 14pt 0 6pt 0; }
+  .role { font-weight: bold; color: #111827; }
+  .meta { color: #6b7280; font-size: 8.5pt; }
+  ul { margin: 2pt 0 6pt 14pt; padding: 0; }
+  p { margin: 0 0 4pt 0; }
+  .chip { color: #1f3a8c; }
+</style>
+</head>
+<body>
+  <div class="name">{{ person.full_name }}</div>
+  {% if person.headline %}<div class="headline">{{ person.headline }}</div>{% endif %}
+  <div class="contact">{{ [person.email, person.phone, person.location] | select | join("  ·  ") }}{% for link in person.links %}  &middot;  {{ link.url }}{% endfor %}</div>
+
+  {% if summary %}<h2>Profile</h2><p>{{ summary }}</p>{% endif %}
+
+  {% if skills %}
+  <h2>Skills</h2>
+  {% for group in skills %}<p><b>{{ group.category }}</b>  <span class="chip">{{ group["items"] | join(" · ") }}</span></p>{% endfor %}
+  {% endif %}
+
+  {% if experience %}
+  <h2>Experience</h2>
+  {% for job in experience %}
+    <p><span class="role">{{ job.title }}</span> &middot; {{ job.company }} <span class="meta">{{ job.start }} &ndash; {{ job.end or "Present" }}{% if job.location %} &middot; {{ job.location }}{% endif %}</span></p>
+    {% if job.bullets %}<ul>{% for b in job.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+  {% endfor %}
+  {% endif %}
+
+  {% if projects %}
+  <h2>Projects</h2>
+  {% for project in projects %}<p><span class="role">{{ project.name }}</span> &mdash; {{ project.description }}{% if project.tech %} <span class="meta">[{{ project.tech | join(", ") }}]</span>{% endif %}</p>{% endfor %}
+  {% endif %}
+
+  {% if education %}
+  <h2>Education</h2>
+  {% for edu in education %}<p><span class="role">{{ edu.degree }}</span>, {{ edu.institution }} <span class="meta">{{ edu.start }} &ndash; {{ edu.end }}</span></p>{% endfor %}
+  {% endif %}
+
+  {% if certifications %}
+  <h2>Certifications</h2>
+  {% for c in certifications %}<p>{{ c.name }}{% if c.issuer %} &mdash; {{ c.issuer }}{% endif %}{% if c.year %} <span class="meta">{{ c.year }}</span>{% endif %}</p>{% endfor %}
+  {% endif %}
+
+  {% if languages %}
+  <h2>Languages</h2>
+  <p>{% for l in languages %}{{ l.name }}{% if l.level %} ({{ l.level }}){% endif %}{% if not loop.last %} &middot; {% endif %}{% endfor %}</p>
+  {% endif %}
+</body>
+</html>

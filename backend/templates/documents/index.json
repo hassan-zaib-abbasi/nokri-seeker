@@ -1,0 +1,7 @@
+[
+  {"key": "cv_classic", "name": "Classic CV", "kind": "cv", "engine": "html", "description": "Single column, ATS-friendly, serif headings.", "file": "cv_classic.html", "is_default": true, "sample_context_file": "samples/cv.json"},
+  {"key": "cv_modern", "name": "Modern CV", "kind": "cv", "engine": "html", "description": "Clean sans-serif layout with accent rules.", "file": "cv_modern.html", "is_default": false, "sample_context_file": "samples/cv.json"},
+  {"key": "cover_letter_standard", "name": "Standard cover letter", "kind": "cover_letter", "engine": "html", "description": "Formal one-page letter.", "file": "cover_letter_standard.html", "is_default": true, "sample_context_file": "samples/cover_letter.json"},
+  {"key": "application_history", "name": "Application history report", "kind": "application_report", "engine": "html", "description": "Table of applications with statuses.", "file": "application_history.html", "is_default": true, "sample_context_file": "samples/application_report.json"},
+  {"key": "ai_usage_report", "name": "AI usage report", "kind": "usage_report", "engine": "html", "description": "Admin report of AI usage and cost.", "file": "ai_usage_report.html", "is_default": true, "sample_context_file": "samples/usage_report.json"}
+]

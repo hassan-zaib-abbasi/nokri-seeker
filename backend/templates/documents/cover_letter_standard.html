@@ -1,0 +1,23 @@
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: A4; margin: 2.2cm 2.2cm; }
+  body { font-family: Helvetica, Arial, sans-serif; font-size: 10.5pt; color: #1f2937; line-height: 1.5; }
+  .sender { font-size: 9.5pt; color: #4b5563; margin-bottom: 18pt; }
+  .name { font-size: 14pt; font-weight: bold; color: #111827; }
+  p { margin: 0 0 10pt 0; }
+</style>
+</head>
+<body>
+  <div class="sender">
+    <div class="name">{{ person.full_name }}</div>
+    {{ [person.email, person.phone, person.location] | select | join("  |  ") }}
+  </div>
+  <p>{{ date }}</p>
+  <p>{% if recipient.name %}{{ recipient.name }}<br>{% endif %}{{ recipient.company }}</p>
+  <p>{{ greeting }}</p>
+  {% for paragraph in paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+  <p>{{ closing }}<br><br>{{ person.full_name }}</p>
+</body>
+</html>

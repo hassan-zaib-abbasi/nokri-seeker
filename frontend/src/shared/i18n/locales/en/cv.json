@@ -1,0 +1,167 @@
+{
+  "title": "CV Studio",
+  "subtitle": "Build, check and tailor your CV and cover letters, using only facts from your profile.",
+  "template": "Template",
+  "kinds": {
+    "cv": "Tailored CV",
+    "cover_letter": "Cover letter"
+  },
+  "tabs": {
+    "build": "CV builder",
+    "ats": "ATS check",
+    "tailor": "Tailor CV",
+    "cover": "Cover letter",
+    "drafts": "Drafts"
+  },
+  "actions": {
+    "button": "CV Studio",
+    "tailor": "Tailor my CV",
+    "cover": "Write cover letter",
+    "ats": "ATS check"
+  },
+  "target": {
+    "none": "No job",
+    "selectedJob": "This job",
+    "application": "Tracked application",
+    "text": "Paste job",
+    "applicationLabel": "Application",
+    "pick": "Pick an application",
+    "noApplications": "Track an application first, or paste the job",
+    "textLabel": "Job description",
+    "textPlaceholder": "Paste the full job posting here"
+  },
+  "build": {
+    "hint": "Turn your approved Candidate Profile into a clean CV. Saved files appear in Documents.",
+    "savePdf": "Save PDF",
+    "saveDocx": "Save DOCX",
+    "saved": "Saved \"{{name}}\" to Documents",
+    "profileNote": "The CV uses your current profile.",
+    "editProfile": "Edit profile"
+  },
+  "ats": {
+    "hint": "See how an applicant tracking system reads your CV. The check is free and runs locally; AI suggestions are optional.",
+    "cv": "CV to check",
+    "fromProfile": "Built from my profile",
+    "draftLabel": "Tailored draft: {{title}}",
+    "run": "Run ATS check",
+    "suggest": "Get AI suggestions",
+    "empty": "Pick a CV and, optionally, a job, then run the check.",
+    "score": "ATS score",
+    "words_one": "{{count}} word",
+    "words_other": "{{count}} words",
+    "sources": {
+      "profile": "From your profile",
+      "document": "Uploaded document",
+      "draft": "Tailored draft"
+    },
+    "checks": {
+      "keywords": "Job keywords",
+      "sections": "Standard sections",
+      "contact": "Contact details",
+      "length": "Length",
+      "quantified": "Measurable results",
+      "dates": "Dates for roles",
+      "pages": "Page count"
+    },
+    "keywords": "Keywords",
+    "keywordsHint": "Green: found in your CV. Outlined: in the job but not in your CV. Only add them if they are true.",
+    "suggestions": "Suggestions",
+    "gaps": "Requirements your profile does not show"
+  },
+  "generate": {
+    "cvHint": "Claude rewrites and reorders your real experience for this job. You review every change before anything is saved.",
+    "letterHint": "Claude writes a cover letter from your real profile. You can edit it before saving.",
+    "guard": "Hallucination guard: every claim must cite your profile, numbers are checked against it, and an AI fact check flags anything unsupported.",
+    "fromJob": "Using the job you came from.",
+    "tone": "Tone",
+    "toneDefault": "Default",
+    "tones": {
+      "professional": "Professional",
+      "warm": "Warm",
+      "confident": "Confident",
+      "concise": "Concise"
+    },
+    "instructions": "Extra instructions (optional)",
+    "instructionsPlaceholder": "e.g. emphasise leadership, keep it to one page",
+    "cvButton": "Tailor CV",
+    "letterButton": "Write cover letter",
+    "wait": "This usually takes 20-60 seconds."
+  },
+  "guard": {
+    "cleanTitle": "No issues found",
+    "clean": "Every claim is linked to your profile.",
+    "cleanChecked": "Every claim is linked to your profile and passed the AI fact check.",
+    "title_one": "{{count}} item to review",
+    "title_other": "{{count}} items to review",
+    "body": "Fix or remove these before saving. Never send claims you cannot back up.",
+    "notChecked": "The AI fact check did not run for this draft.",
+    "codes": {
+      "unsupported_number": "Number",
+      "unknown_skill": "Skill",
+      "unknown_role": "Role",
+      "unknown_project": "Project",
+      "unknown_source": "Source",
+      "no_source": "No source",
+      "fact_check": "Fact check",
+      "fact_check_failed": "Fact check"
+    }
+  },
+  "review": {
+    "review": "Review changes",
+    "preview": "Preview",
+    "original": "your profile",
+    "tailored": "tailored",
+    "edit": "Edit",
+    "showDiff": "Show changes",
+    "headline": "Headline",
+    "summary": "Summary",
+    "bullets": "Bullets (one per line)",
+    "skills": "Skills",
+    "skillsHint": "Ordered by relevance to the job. Struck-out skills are left out of this CV only.",
+    "greeting": "Greeting",
+    "paragraph": "Paragraph {{n}}",
+    "closing": "Closing",
+    "notes": "What changed",
+    "recheck": "Save edits & re-check",
+    "save": "Save to Documents",
+    "saved": "Saved \"{{name}}\"",
+    "saveNote": "Saving creates a new file in Documents.",
+    "attachNote": "Saving creates a file in Documents and attaches it to the application.",
+    "openDocument": "Open saved document"
+  },
+  "drafts": {
+    "job": "Job",
+    "kind": "Type",
+    "status": "Status",
+    "issues": "Issues",
+    "updated": "Updated",
+    "delete": "Delete draft",
+    "empty": "No drafts yet. Tailor a CV or write a cover letter to start.",
+    "statuses": {
+      "draft": "Draft",
+      "saved": "Saved"
+    }
+  },
+  "refine": {
+    "title": "Refine with AI",
+    "hint": "Tell Claude what to change and it runs another round from this draft, including your edits. The new round opens as a new draft and this one stays as it is.",
+    "label": "What should change?",
+    "placeholder": "e.g. Put the payments work first, keep the summary to 2 lines, mention the MQTT IoT project",
+    "button": "Run another round",
+    "wait": "Refining… this usually takes under a minute.",
+    "round": "Round {{n}}",
+    "previous": "Previous round",
+    "history": "Guidance so far",
+    "unsaved": "Your unsaved edits are saved first and included.",
+    "quick": {
+      "shorter": "Make it more concise",
+      "metrics": "Lead with measurable results from my profile",
+      "keywords": "Mirror the job's wording where it is true for me",
+      "leadership": "Emphasise leadership and ownership",
+      "technical": "Make it more technical"
+    },
+    "trust": "These are true facts about me",
+    "trustHint": "Claude may use facts you state here (roles, years, clients) even if they are not in your profile yet, and the guard accepts them. They apply to this draft and its later rounds only; add them to your profile to use them everywhere.",
+    "trustedBadge": "confirmed fact"
+  }
+}

@@ -1,0 +1,29 @@
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: A4 landscape; margin: 1.4cm; }
+  body { font-family: Helvetica, Arial, sans-serif; font-size: 9pt; color: #1f2937; }
+  h1 { font-size: 16pt; color: #1f3a8c; margin: 0 0 2pt 0; }
+  .meta { color: #6b7280; margin-bottom: 10pt; }
+  table { width: 100%; }
+  th { background-color: #1f3a8c; color: #ffffff; text-align: left; padding: 4pt; }
+  td { border-bottom: 1px solid #e5e7eb; padding: 4pt; }
+</style>
+</head>
+<body>
+  <h1>Application history</h1>
+  <div class="meta">{{ user.full_name }} &middot; Generated {{ generated_at }} &middot; {{ applications | length }} applications</div>
+  <table>
+    <tr><th>Job</th><th>Company</th><th>Platform</th><th>Status</th><th>Applied</th><th>Match</th><th>CV version</th></tr>
+    {% for a in applications %}
+    <tr><td>{{ a.job_title }}</td><td>{{ a.company }}</td><td>{{ a.platform }}</td><td>{{ a.status }}</td><td>{{ a.applied_at or "-" }}</td><td>{{ a.match_score if a.match_score is not none else "-" }}</td><td>{{ a.cv_name or "-" }}</td></tr>
+    {% endfor %}
+  </table>
+  <p></p>
+  <table>
+    <tr><th>Status</th><th>Count</th></tr>
+    {% for status, count in totals.items() %}<tr><td>{{ status }}</td><td>{{ count }}</td></tr>{% endfor %}
+  </table>
+</body>
+</html>

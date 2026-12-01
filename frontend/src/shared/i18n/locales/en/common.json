@@ -1,0 +1,40 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "account": "My account",
+    "adminPortal": "Admin Portal",
+    "backToApp": "Back to app",
+    "userMenu": "Account menu",
+    "documents": "Documents",
+    "profile": "Candidate profile",
+    "jobs": "Find jobs",
+    "connections": "Connections",
+    "applications": "Applications",
+    "cvStudio": "CV Studio",
+    "plan": "Plan & billing"
+  },
+  "actions": {
+    "logout": "Sign out",
+    "goHome": "Go to dashboard",
+    "reload": "Reload page",
+    "viewPlans": "View plans"
+  },
+  "theme": {
+    "light": "Switch to light mode",
+    "dark": "Switch to dark mode"
+  },
+  "status": {
+    "notFoundTitle": "Page not found",
+    "notFound": "The page you are looking for does not exist or was moved.",
+    "forbiddenTitle": "No access",
+    "forbidden": "Your account does not have permission to view this page.",
+    "errorTitle": "Something went wrong",
+    "error": "An unexpected error occurred. Reloading usually helps.",
+    "lockedTitle": "Not included in your plan",
+    "locked": "This feature is not enabled for your account. Upgrade your plan or ask an admin to turn it on."
+  },
+  "charts": {
+    "chart": "Chart",
+    "table": "Table"
+  }
+}

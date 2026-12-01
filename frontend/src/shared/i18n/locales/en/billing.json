@@ -1,0 +1,49 @@
+{
+  "title": "Plan & billing",
+  "subtitle": "Your plan decides which features and how much AI you can use.",
+  "unrestricted": "Full access",
+  "expires": "Active until {{when}}",
+  "noExpiry": "No expiry",
+  "expired": "Your paid plan has expired, so you are back on the default plan.",
+  "plans": "Plans",
+  "current": "Current plan",
+  "choose": "Upgrade",
+  "included": "Included",
+  "free": "Free",
+  "forever": "No time limit",
+  "perDays_one": "for {{count}} day",
+  "perDays_other": "for {{count}} days",
+  "unlimited": "unlimited",
+  "none": "none",
+  "tokens": "AI tokens: {{daily}} per day, {{monthly}} per month",
+  "pendingTitle": "Upgrade request under review",
+  "pendingBody": "Your request for {{plan}} sent {{when}} is waiting for an admin to check the payment.",
+  "cancelRequest": "Cancel request",
+  "history": "Payment requests",
+  "table": {
+    "date": "Date",
+    "plan": "Plan",
+    "amount": "Amount",
+    "method": "Payment",
+    "status": "Status",
+    "note": "Admin note"
+  },
+  "statuses": {
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "cancelled": "Cancelled"
+  },
+  "upgrade": {
+    "title": "Upgrade to {{plan}}",
+    "method": "Payment method",
+    "reference": "Transaction ID",
+    "referenceHint": "The reference number from your bank or wallet receipt.",
+    "drop": "Drop the payment screenshot here or click to choose",
+    "dropHint": "PNG, JPG, WEBP or PDF, up to 5 MB",
+    "note": "Note for the admin (optional)",
+    "cancel": "Cancel",
+    "submit": "Submit for review",
+    "sent": "Request sent. You will get access as soon as an admin approves it."
+  }
+}

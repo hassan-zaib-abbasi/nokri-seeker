@@ -1,0 +1,95 @@
+{
+  "title": "Applications",
+  "subtitle": "Track every application from saved to offer.",
+  "search": "Search job or company",
+  "filterStatus": "Filter by status",
+  "empty": "No applications yet. Track one from a job or add it manually.",
+  "views": {
+    "board": "Board",
+    "list": "List"
+  },
+  "statuses": {
+    "saved": "Saved",
+    "applied": "Applied",
+    "interviewing": "Interviewing",
+    "offer": "Offer",
+    "rejected": "Rejected"
+  },
+  "channels": {
+    "link": "Via link",
+    "email": "Via email",
+    "other": "Other"
+  },
+  "reminderKinds": {
+    "follow_up": "Follow-up",
+    "interview": "Interview",
+    "custom": "Reminder"
+  },
+  "events": {
+    "reply_received": "Reply received",
+    "email_sent": "Email sent",
+    "follow_up_sent": "Follow-up sent",
+    "cv_attached": "CV attached",
+    "cover_letter_attached": "Cover letter attached"
+  },
+  "board": {
+    "dropHere": "Drag applications here"
+  },
+  "card": {
+    "match": "{{score}}% match"
+  },
+  "table": {
+    "job": "Job",
+    "platform": "Platform",
+    "status": "Status",
+    "match": "Match",
+    "applied": "Applied",
+    "updated": "Updated"
+  },
+  "drawer": {
+    "title": "Application",
+    "cv": "Attached CV",
+    "coverLetter": "Attached cover letter",
+    "posting": "Original posting",
+    "jobDetails": "Job details",
+    "status": "Status",
+    "reminders": "Reminders",
+    "kind": "Type",
+    "reminderTitle": "Reminder",
+    "when": "When",
+    "reminderAdded": "Reminder added",
+    "notes": "Notes",
+    "emails": "Emails",
+    "notePlaceholder": "Add a note",
+    "timeline": "Timeline",
+    "deleteTitle": "Delete application?",
+    "deleteBody": "\"{{title}}\" and its reminders will be removed."
+  },
+  "new": {
+    "button": "Add application",
+    "title": "Add an application",
+    "jobTitle": "Job title",
+    "company": "Company",
+    "location": "Location",
+    "platform": "Platform",
+    "url": "Job URL",
+    "note": "Note",
+    "submit": "Add"
+  },
+  "track": {
+    "button": "Track",
+    "applied": "I applied",
+    "saved": "Save to tracker",
+    "added": "Added to your tracker as {{status}}"
+  },
+  "actions": {
+    "add": "Add",
+    "done": "Done",
+    "dismiss": "Dismiss",
+    "delete": "Delete",
+    "cancel": "Cancel"
+  },
+  "validation": {
+    "required": "Required"
+  }
+}

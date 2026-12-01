@@ -1,0 +1,16 @@
+[
+  {
+    "key": "admin",
+    "name": "Administrator",
+    "description": "Full access to the platform and the Admin Portal",
+    "permissions": ["*"],
+    "is_system": true
+  },
+  {
+    "key": "user",
+    "name": "Job seeker",
+    "description": "Manages their own profile, documents, job search and applications",
+    "permissions": [],
+    "is_system": true
+  }
+]

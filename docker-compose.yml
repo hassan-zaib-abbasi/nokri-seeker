@@ -1,0 +1,13 @@
+# Optional: runs the API in a container. MongoDB stays on the host so Compass keeps working.
+# Usage: docker compose up --build   (frontend still runs with `npm run dev`)
+services:
+  api:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      API_HOST: 0.0.0.0
+      MONGODB_URI: ${DOCKER_MONGODB_URI:-mongodb://host.docker.internal:27017}
+    ports:
+      - "${API_PORT:-9000}:${API_PORT:-9000}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

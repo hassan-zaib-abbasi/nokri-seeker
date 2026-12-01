@@ -1,0 +1,64 @@
+{
+  "title": "Documents",
+  "subtitle": "Your CVs, cover letters and reports. Every upload keeps its version history.",
+  "search": "Search documents",
+  "kinds": {
+    "all": "All",
+    "cv": "CV",
+    "cover_letter": "Cover letter",
+    "report": "Report",
+    "other": "Other"
+  },
+  "sources": { "upload": "uploaded", "generated": "generated", "converted": "converted" },
+  "fields": {
+    "name": "Name",
+    "kind": "Type",
+    "version": "Version",
+    "size": "Size",
+    "updated": "Updated"
+  },
+  "upload": {
+    "title": "Upload document",
+    "newVersionOf": "New version of {{name}}",
+    "drop": "Drag a file here or click to choose",
+    "hint": "PDF, DOCX, TXT or Markdown",
+    "submit": "Upload",
+    "done": "Document uploaded."
+  },
+  "empty": {
+    "title": "No documents yet",
+    "body": "Upload your CV to get started. PDF and DOCX are supported."
+  },
+  "tabs": { "preview": "Preview", "content": "Extracted content", "versions": "Versions" },
+  "content": { "ocr": "Text recognised with OCR" },
+  "viewer": {
+    "pages_one": "{{count}} page",
+    "pages_other": "{{count}} pages",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "loadFailed": "This file could not be displayed. You can still download it.",
+    "unsupported": "Preview is not available for this file type."
+  },
+  "rename": { "title": "Rename document" },
+  "convert": { "done": "Converted to {{format}}." },
+  "delete": {
+    "title": "Delete this version?",
+    "body": "This version of {{name}} will be deleted permanently.",
+    "allTitle": "Delete all versions?",
+    "allBody": "Every version of {{name}} will be deleted permanently.",
+    "done": "Deleted."
+  },
+  "actions": {
+    "open": "Open",
+    "download": "Download",
+    "rename": "Rename",
+    "newVersion": "Upload new version",
+    "convertTo": "Convert to {{format}}",
+    "deleteVersion": "Delete this version",
+    "deleteAll": "Delete all versions",
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "more": "More actions"
+  }
+}

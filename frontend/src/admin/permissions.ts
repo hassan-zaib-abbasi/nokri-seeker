@@ -1,0 +1,13 @@
+export const ADMIN_ACCESS = 'admin:access';
+export const USERS_READ = 'users:read';
+export const USERS_MANAGE = 'users:manage';
+export const AUDIT_READ = 'audit:read';
+export const ROLES_READ = 'roles:read';
+export const TEMPLATES_MANAGE = 'templates:manage';
+export const AI_USAGE_READ = 'ai_usage:read';
+export const AI_QUOTAS_MANAGE = 'ai_quotas:manage';
+export const AI_CONFIGURE = 'ai:configure';
+export const JOBS_MANAGE = 'jobs:manage';
+export const JOB_SOURCES_MANAGE = 'job_sources:manage';
+export const SETTINGS_MANAGE = 'settings:manage';
+export const BILLING_MANAGE = 'billing:manage';

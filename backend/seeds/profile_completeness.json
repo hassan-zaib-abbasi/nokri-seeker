@@ -1,0 +1,17 @@
+[
+  {"key": "headline", "weight": 8, "source": "profile", "field": "headline"},
+  {"key": "summary", "weight": 10, "source": "profile", "field": "summary"},
+  {"key": "location", "weight": 4, "source": "profile", "field": "location"},
+  {"key": "contact", "weight": 4, "source": "profile", "fields": ["email", "phone"]},
+  {"key": "seniority", "weight": 6, "source": "profile", "field": "seniority"},
+  {"key": "experience_years", "weight": 6, "source": "profile", "field": "total_experience_years"},
+  {"key": "skills", "weight": 14, "source": "profile", "field": "skills", "min_items": 5},
+  {"key": "experience", "weight": 14, "source": "profile", "field": "experience", "min_items": 1},
+  {"key": "education", "weight": 6, "source": "profile", "field": "education", "min_items": 1},
+  {"key": "projects", "weight": 4, "source": "profile", "field": "projects", "min_items": 1},
+  {"key": "target_roles", "weight": 8, "source": "preferences", "field": "target_roles", "min_items": 1},
+  {"key": "work_modes", "weight": 4, "source": "preferences", "field": "work_modes", "min_items": 1},
+  {"key": "locations", "weight": 4, "source": "preferences", "field": "locations", "min_items": 1},
+  {"key": "salary", "weight": 4, "source": "preferences", "fields": ["salary_min_usd", "salary_min_pkr"]},
+  {"key": "notice_period", "weight": 4, "source": "preferences", "field": "notice_period_weeks"}
+]

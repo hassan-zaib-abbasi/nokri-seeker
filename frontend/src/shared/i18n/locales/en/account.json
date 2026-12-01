@@ -1,0 +1,23 @@
+{
+  "title": "My account",
+  "subtitle": "Manage your personal details and security.",
+  "profile": "Profile",
+  "email": "Email",
+  "fullName": "Full name",
+  "roles": "Roles",
+  "save": "Save changes",
+  "saved": "Profile updated.",
+  "required": "This field is required",
+  "security": "Password",
+  "securityHint": "Changing your password signs you out on other devices.",
+  "changePassword": "Change password",
+  "aiUsage": {
+    "title": "AI usage",
+    "day": "Today",
+    "month": "This month",
+    "tokens": "tokens",
+    "unlimited": "no limit",
+    "warning": "You are close to your AI usage limit.",
+    "exhausted": "Your AI usage limit is reached. AI features resume when the period resets."
+  }
+}

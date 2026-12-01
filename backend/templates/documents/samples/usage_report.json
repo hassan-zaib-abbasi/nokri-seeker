@@ -1,0 +1,7 @@
+{
+  "period": {"date_from": "2026-09-01", "date_to": "2026-09-30"},
+  "generated_at": "2026-10-01",
+  "group_by": ["feature"],
+  "rows": [{"keys": {"feature": "cv_parse"}, "requests": 12, "errors": 0, "input_tokens": 52000, "output_tokens": 9000, "cost_usd": 0.12, "avg_latency_ms": 4200}],
+  "totals": {"requests": 12, "errors": 0, "input_tokens": 52000, "output_tokens": 9000, "cost_usd": 0.12}
+}

@@ -1,0 +1,192 @@
+{
+  "title": "Candidate profile",
+  "subtitle": "Your verified profile powers matching, tailored CVs, emails and interview prep. Your corrections are the source of truth.",
+  "saved": "Profile saved as a new version.",
+  "tabs": {
+    "profile": "Profile",
+    "preferences": "Preferences",
+    "history": "Version history"
+  },
+  "onboarding": {
+    "title": "Build your profile from your CV",
+    "body": "Upload your CV and let AI extract your skills, experience and education. You review and correct everything before it is saved.",
+    "import": "Import from CV",
+    "manual": "Or fill it in manually"
+  },
+  "import": {
+    "title": "Import profile from a CV",
+    "body": "Pick a CV. AI reads it and prepares a draft profile for you to review; nothing is saved until you approve it.",
+    "noCv": "You have no CV uploaded yet.",
+    "uploadNew": "Upload a new CV",
+    "extract": "Extract with AI",
+    "working": "Reading your CV... this usually takes 10-30 seconds."
+  },
+  "draft": {
+    "title": "AI draft ready for review",
+    "body": "Check every section, fix anything wrong, then approve to save it as your profile.",
+    "discard": "Discard draft"
+  },
+  "completeness": {
+    "title": "Profile completeness",
+    "done": "Everything important is filled in.",
+    "items": {
+      "headline": "Headline",
+      "summary": "Summary",
+      "location": "Location",
+      "contact": "Contact",
+      "seniority": "Seniority",
+      "experience_years": "Years of experience",
+      "skills": "5+ skills",
+      "experience": "Experience",
+      "education": "Education",
+      "projects": "Projects",
+      "target_roles": "Target roles",
+      "work_modes": "Work mode",
+      "locations": "Locations",
+      "salary": "Expected salary",
+      "notice_period": "Notice period"
+    }
+  },
+  "sections": {
+    "basics": "Basics",
+    "skills": "Skills",
+    "experience": "Experience",
+    "education": "Education",
+    "projects": "Projects",
+    "extras": "Certifications, achievements & languages"
+  },
+  "hints": {
+    "roles": "Roles you are qualified for",
+    "skills": "Years and proficiency drive matching; keep them honest.",
+    "experience": "Newest first. Dates as YYYY-MM.",
+    "achievements": "Press Enter after each achievement",
+    "languages": "Format: English (Fluent)"
+  },
+  "fields": {
+    "fullName": "Full name",
+    "headline": "Headline",
+    "email": "Email",
+    "phone": "Phone",
+    "location": "Location",
+    "seniority": "Seniority",
+    "totalYears": "Total experience (years)",
+    "relevantYears": "Relevant experience (years)",
+    "summary": "Summary",
+    "roles": "Roles",
+    "domains": "Domains / industries",
+    "techStack": "Tech stack",
+    "skill": "Skill",
+    "category": "Category",
+    "proficiency": "Proficiency",
+    "years": "Years",
+    "evidence": "Evidence",
+    "title": "Title",
+    "company": "Company",
+    "start": "Start",
+    "end": "End",
+    "current": "Current role",
+    "roleSummary": "Summary",
+    "achievements": "Achievements",
+    "technologies": "Technologies",
+    "degree": "Degree",
+    "field": "Field",
+    "institution": "Institution",
+    "projectName": "Project",
+    "projectRole": "Your role",
+    "url": "Link",
+    "description": "Description",
+    "certification": "Certification",
+    "issuer": "Issuer",
+    "year": "Year",
+    "achievementsGeneral": "Other achievements",
+    "languages": "Languages"
+  },
+  "seniority": {
+    "intern": "Intern",
+    "junior": "Junior",
+    "mid": "Mid-level",
+    "senior": "Senior",
+    "lead": "Lead",
+    "principal": "Principal",
+    "manager": "Manager",
+    "executive": "Executive"
+  },
+  "proficiency": {
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced",
+    "expert": "Expert"
+  },
+  "categories": {
+    "language": "Language",
+    "framework": "Framework",
+    "database": "Database",
+    "cloud": "Cloud",
+    "tool": "Tool",
+    "practice": "Practice",
+    "domain": "Domain",
+    "soft": "Soft skill",
+    "other": "Other"
+  },
+  "workModes": {
+    "remote": "Remote",
+    "hybrid": "Hybrid",
+    "onsite": "On-site"
+  },
+  "companySizes": {
+    "startup": "Startup",
+    "small": "Small",
+    "medium": "Medium",
+    "large": "Large",
+    "enterprise": "Enterprise"
+  },
+  "preferences": {
+    "saved": "Preferences saved.",
+    "roles": "Roles",
+    "targetRoles": "Target roles",
+    "seniority": "Seniority levels",
+    "industries": "Industries",
+    "companySizes": "Company size",
+    "where": "Where & when",
+    "workModes": "Work mode",
+    "locations": "Locations",
+    "timezone": "Preferred timezone",
+    "overlap": "Minimum timezone overlap (hours)",
+    "relocation": "Open to relocation",
+    "compensation": "Compensation & availability",
+    "minPkr": "Min salary (PKR / month)",
+    "maxPkr": "Max salary (PKR / month)",
+    "minUsd": "Min salary (USD / month)",
+    "maxUsd": "Max salary (USD / month)",
+    "notice": "Notice period (weeks)",
+    "dealBreakers": "Deal-breakers",
+    "dealBreakersHint": "e.g. night shifts, crypto, unpaid trial"
+  },
+  "history": {
+    "version": "Version",
+    "source": "Source",
+    "saved": "Saved",
+    "current": "Current",
+    "view": "View",
+    "restore": "Restore",
+    "restored": "Version restored as a new version.",
+    "empty": "No saved versions yet.",
+    "sources": {
+      "user": "Edited by you",
+      "ai_reviewed": "AI import, reviewed",
+      "ai": "AI"
+    }
+  },
+  "actions": {
+    "importCv": "Import from CV",
+    "addSkill": "Add skill",
+    "addExperience": "Add role",
+    "addEducation": "Add education",
+    "addProject": "Add project",
+    "addCertification": "Add certification",
+    "remove": "Remove",
+    "save": "Save profile",
+    "approve": "Approve & save profile",
+    "savePreferences": "Save preferences"
+  }
+}

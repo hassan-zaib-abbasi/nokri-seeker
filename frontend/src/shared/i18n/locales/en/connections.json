@@ -1,0 +1,31 @@
+{
+  "title": "Connections",
+  "subtitle": "Job sources used in your searches. Add your own API keys where a source needs one.",
+  "legalNote": "Nokri Seeker only uses official APIs and partner feeds. LinkedIn and Indeed listings come through JSearch (Google for Jobs) or by pasting a posting in Find jobs > Import.",
+  "subtitleAll": "Job sources for your searches and the email account used to send applications.",
+  "tabs": { "jobs": "Job sources", "email": "Email account" },
+  "saved": "Connection saved.",
+  "lastSync": "Last sync {{when}} - {{count}} jobs",
+  "neverSynced": "Not synced yet",
+  "status": {
+    "configured": "Ready",
+    "needsSetup": "Needs setup",
+    "enabled": "Use in my searches",
+    "disabledByAdmin": "Disabled by admin",
+    "ownKey": "Your key"
+  },
+  "health": {
+    "ok": "Healthy",
+    "error": "Error",
+    "not_configured": "Not configured",
+    "unknown": "Unknown"
+  },
+  "actions": {
+    "test": "Test",
+    "save": "Save"
+  },
+  "admin": {
+    "title": "Job sources",
+    "subtitle": "Global configuration, API keys and health for every job source adapter."
+  }
+}

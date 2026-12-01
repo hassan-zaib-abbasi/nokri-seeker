@@ -1,0 +1,27 @@
+[
+  {
+    "key": "ai",
+    "name": "AI assistant",
+    "description": "Claude-powered CV parsing, job analysis, tailoring, cover letters and email drafts. Token limits come from the plan."
+  },
+  {
+    "key": "applications",
+    "name": "Application tracker",
+    "description": "Kanban board, reminders, timeline and exports."
+  },
+  {
+    "key": "cv_studio",
+    "name": "CV Studio",
+    "description": "CV builder, ATS check, tailored CVs and cover letters."
+  },
+  {
+    "key": "connections",
+    "name": "Job source connections",
+    "description": "Use your own API keys and settings for job sources."
+  },
+  {
+    "key": "email",
+    "name": "Recruiter email",
+    "description": "Send applications and follow-ups from your own mailbox and check replies."
+  }
+]

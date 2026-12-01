@@ -1,0 +1,37 @@
+{
+  "greeting": "Hello, {{name}}",
+  "subtitle": "Here is a snapshot of your job search.",
+  "tiles": {
+    "applications": "Applications",
+    "interviewing": "Interviewing",
+    "matches": "New matches this week",
+    "documents": "Documents",
+    "aiQuota": "AI quota used"
+  },
+  "pipeline": "Pipeline",
+  "reminders": {
+    "title": "Upcoming reminders",
+    "empty": "Nothing scheduled.",
+    "done": "Done"
+  },
+  "activity": {
+    "title": "Recent activity",
+    "empty": "No activity yet."
+  },
+  "matches": {
+    "title": "Top new matches",
+    "empty": "No new matches at or above {{threshold}}%. Run a job search to find some.",
+    "search": "Find jobs"
+  },
+  "profile": {
+    "title": "Profile completeness",
+    "improve": "Improve profile"
+  },
+  "gaps": {
+    "title": "Skill gaps",
+    "hint": "Skills most often missing from jobs you match well.",
+    "jobs_one": "{{count}} job",
+    "jobs_other": "{{count}} jobs",
+    "empty": "No gaps found yet."
+  }
+}

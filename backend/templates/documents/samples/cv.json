@@ -1,0 +1,13 @@
+{
+  "person": {"full_name": "Ayesha Siddiqui", "headline": "Senior Backend Engineer", "email": "ayesha@example.com", "phone": "+92 300 0000000", "location": "Lahore, Pakistan", "links": [{"label": "GitHub", "url": "github.com/ayesha"}]},
+  "summary": "Backend engineer with 6 years building Python and Go services for fintech and e-commerce.",
+  "experience": [
+    {"title": "Senior Backend Engineer", "company": "PayFast", "location": "Remote", "start": "2022", "end": null, "bullets": ["Led migration of payments API to FastAPI, cutting p95 latency by 40%", "Mentored 4 engineers"]},
+    {"title": "Software Engineer", "company": "Daraz", "location": "Lahore", "start": "2019", "end": "2022", "bullets": ["Built order-routing service handling 2M orders/day"]}
+  ],
+  "projects": [{"name": "Open ledger", "description": "Double-entry bookkeeping library.", "tech": ["Python", "PostgreSQL"]}],
+  "skills": [{"category": "Languages", "items": ["Python", "Go", "SQL"]}, {"category": "Platforms", "items": ["AWS", "Docker", "Kubernetes"]}],
+  "education": [{"degree": "BS Computer Science", "institution": "LUMS", "start": "2014", "end": "2018", "details": null}],
+  "certifications": [{"name": "AWS Solutions Architect - Associate", "issuer": "Amazon", "year": "2023"}],
+  "languages": [{"name": "English", "level": "Fluent"}, {"name": "Urdu", "level": "Native"}]
+}

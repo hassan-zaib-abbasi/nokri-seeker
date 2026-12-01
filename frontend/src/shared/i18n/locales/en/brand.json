@@ -1,0 +1,11 @@
+{
+  "title": "Logo options",
+  "active": "In use",
+  "options": { "target": "Option A — Target", "lens": "Option B — Lens" },
+  "descriptions": {
+    "target": "A target ring for finding the right match, beside the wordmark.",
+    "lens": "A magnifier monogram that also works as the app icon, beside a title-case wordmark."
+  },
+  "howToChoose": "Set VITE_LOGO_VARIANT to target or lens in frontend/.env to choose. Toggle dark mode to preview both themes.",
+  "tones": { "info": "Info", "warm": "Warm", "highlight": "Highlight", "alert": "Alert" }
+}

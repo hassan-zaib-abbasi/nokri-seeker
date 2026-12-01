@@ -1,0 +1,15 @@
+﻿/vendor
+/node_modules
+/.venv
+venv/
+__pycache__/
+*.log
+/storage/logs
+/bootstrap/cache
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+auth.json
+

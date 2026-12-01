@@ -1,0 +1,76 @@
+[
+  {
+    "key": "free",
+    "name": "Free",
+    "description": "Search jobs, keep your profile and documents, and track applications.",
+    "price": 0,
+    "duration_days": 0,
+    "features": [
+      "applications",
+      "cv_studio"
+    ],
+    "daily_tokens": 0,
+    "monthly_tokens": 0,
+    "daily_cost_usd": null,
+    "monthly_cost_usd": null,
+    "highlights": [
+      "Unlimited job search and matching",
+      "Application tracker",
+      "CV builder and ATS check"
+    ],
+    "is_default": true,
+    "active": true,
+    "sort_order": 1
+  },
+  {
+    "key": "starter",
+    "name": "Starter",
+    "description": "AI help for an active job search.",
+    "price": 1500,
+    "duration_days": 30,
+    "features": [
+      "ai",
+      "applications",
+      "cv_studio",
+      "email"
+    ],
+    "daily_tokens": 150000,
+    "monthly_tokens": 1500000,
+    "daily_cost_usd": null,
+    "monthly_cost_usd": null,
+    "highlights": [
+      "AI CV parsing and job analysis",
+      "Tailored CVs and cover letters",
+      "Send applications by email"
+    ],
+    "is_default": false,
+    "active": true,
+    "sort_order": 2
+  },
+  {
+    "key": "pro",
+    "name": "Pro",
+    "description": "Everything, with generous AI limits.",
+    "price": 4000,
+    "duration_days": 30,
+    "features": [
+      "ai",
+      "applications",
+      "cv_studio",
+      "email",
+      "connections"
+    ],
+    "daily_tokens": 500000,
+    "monthly_tokens": 6000000,
+    "daily_cost_usd": null,
+    "monthly_cost_usd": null,
+    "highlights": [
+      "Everything in Starter",
+      "Your own job source keys",
+      "Highest AI limits"
+    ],
+    "is_default": false,
+    "active": true,
+    "sort_order": 3
+  }
+]

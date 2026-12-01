@@ -1,0 +1,6 @@
+{
+  "user": {"full_name": "Ayesha Siddiqui"},
+  "generated_at": "2026-10-01",
+  "applications": [{"job_title": "Backend Engineer", "company": "Acme", "platform": "Remotive", "status": "applied", "applied_at": "2026-09-20", "match_score": 82, "cv_name": "CV v3"}],
+  "totals": {"applied": 1}
+}

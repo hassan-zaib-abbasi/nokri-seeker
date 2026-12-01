@@ -1,0 +1,12 @@
+[
+  {"key": "remotive", "enabled": true, "config": {"base_url": "https://remotive.com/api/remote-jobs"}},
+  {"key": "remoteok", "enabled": true, "config": {"base_url": "https://remoteok.com/api"}},
+  {"key": "arbeitnow", "enabled": true, "config": {"base_url": "https://www.arbeitnow.com/api/job-board-api", "pages": 2}},
+  {"key": "jsearch", "enabled": true, "config": {"base_url": "https://jsearch.p.rapidapi.com/search", "rapidapi_host": "jsearch.p.rapidapi.com", "country": ""}},
+  {"key": "jooble", "enabled": true, "config": {"base_url": "https://jooble.org/api"}},
+  {"key": "greenhouse", "enabled": true, "config": {"base_url": "https://boards-api.greenhouse.io/v1/boards/{board}/jobs", "boards": []}},
+  {"key": "lever", "enabled": true, "config": {"base_url": "https://api.lever.co/v0/postings/{company}", "companies": []}},
+  {"key": "rozee", "enabled": true, "config": {"auth_header": "Authorization", "auth_prefix": "Bearer ", "salary_currency": "PKR"}},
+  {"key": "custom_json", "enabled": false, "config": {}},
+  {"key": "manual", "enabled": true, "config": {}}
+]

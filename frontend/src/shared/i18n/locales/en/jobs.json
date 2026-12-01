@@ -1,0 +1,139 @@
+{
+  "title": "Find jobs",
+  "subtitle": "Search approved job sources, ranked against your verified profile.",
+  "tabs": {
+    "search": "Search",
+    "saved": "Saved"
+  },
+  "filters": {
+    "keywords": "Keywords",
+    "keywordsPlaceholder": "e.g. python developer",
+    "location": "Location",
+    "locationPlaceholder": "e.g. Lahore",
+    "workMode": "Work mode",
+    "days": "Posted in last (days)",
+    "minScore": "Minimum match: {{score}}",
+    "sortScore": "Best match",
+    "sortDate": "Newest",
+    "search": "Search"
+  },
+  "results": {
+    "count_one": "{{count}} job",
+    "count_other": "{{count}} jobs",
+    "semanticPending": "semantic scores improve once the worker processes new jobs",
+    "sourceErrors_one": "{{count}} source failed",
+    "sourceErrors_other": "{{count}} sources failed",
+    "sources": "Source details",
+    "fetched_one": "{{count}} job",
+    "fetched_other": "{{count}} jobs",
+    "cached": "cached",
+    "noSources": "No sources are configured. Set them up in Connections.",
+    "empty": "No jobs match. Try broader keywords or more days.",
+    "noProfile": "Jobs are not scored yet because you have no candidate profile.",
+    "buildProfile": "Build your profile"
+  },
+  "saved": {
+    "empty": "No saved jobs yet. Use the bookmark on a job to save it."
+  },
+  "workModes": {
+    "remote": "Remote",
+    "hybrid": "Hybrid",
+    "onsite": "On-site",
+    "unknown": "Not specified"
+  },
+  "card": {
+    "today": "today",
+    "daysAgo_one": "{{count}} day ago",
+    "daysAgo_other": "{{count}} days ago",
+    "dealBreaker": "Deal-breaker: {{items}}"
+  },
+  "actions": {
+    "save": "Save",
+    "unsave": "Saved",
+    "hide": "Hide",
+    "openOriginal": "Open original posting",
+    "apply": "Apply on original site"
+  },
+  "detail": {
+    "description": "Job description",
+    "noDescription": "No description provided.",
+    "sources": "Where it was found",
+    "private": "Imported by you"
+  },
+  "match": {
+    "breakdown": "Why this score",
+    "na": "n/a",
+    "noProfile": "Create your candidate profile to see match scores.",
+    "method": {
+      "dense": "Semantic similarity: local embedding model",
+      "tfidf": "Semantic similarity: keyword overlap (TF-IDF)",
+      "none": "Semantic similarity is turned off"
+    }
+  },
+  "components": {
+    "semantic": "Overall fit",
+    "skills": "Skills",
+    "experience": "Experience & seniority",
+    "preferences": "Your preferences",
+    "role": "Role fit"
+  },
+  "explain": {
+    "missing": "Missing:",
+    "missingNice": "Nice to have that you lack: {{skills}}",
+    "years": "Requires {{need}} yrs, you have {{have}}",
+    "seniority": "Role level: {{job}}, you: {{you}}",
+    "notStated": "No experience requirement stated",
+    "modeOk": "Work mode matches",
+    "modeNo": "Work mode does not match",
+    "locationOk": "Location matches",
+    "locationNo": "Outside your locations",
+    "salary": "Offers about ${{offered}}/month vs your ${{expected}}",
+    "titleFit": "Title fit {{fit}}%",
+    "noPreferences": "Set preferences to score this",
+    "semantic": "How closely the job text matches your profile overall",
+    "role": "Closest to your role: {{role}}",
+    "noRole": "Title does not match your roles or target roles"
+  },
+  "analysis": {
+    "title": "AI job analysis",
+    "hint": "Breaks the posting into must-have vs nice-to-have, spots red flags and recommends whether to apply, based on your real profile.",
+    "run": "Analyse with AI",
+    "refresh": "Re-run analysis",
+    "mustHave": "Must-have",
+    "niceToHave": "Nice to have",
+    "redFlags": "Red flags",
+    "talkingPoints": "Your talking points",
+    "verdict": {
+      "apply": "Apply",
+      "consider": "Consider",
+      "skip": "Skip"
+    }
+  },
+  "import": {
+    "button": "Import a job",
+    "title": "Import a job",
+    "paste": "Paste text",
+    "file": "CSV / JSON file",
+    "pasteHint": "Copy a job from LinkedIn, Indeed or any site and paste it here. AI turns it into a structured job you can score and track.",
+    "url": "Original link (optional)",
+    "text": "Job description",
+    "parse": "Import with AI",
+    "done": "Job imported.",
+    "fileHint": "Columns: title, company, url (required), location, description, posted_at, salary_min, salary_max, salary_currency, employment_type, work_mode.",
+    "chooseFile": "File",
+    "upload": "Import file",
+    "fileDone": "Imported {{count}} jobs ({{errors}} rows skipped)."
+  },
+  "sources": {
+    "remotive": "Remotive",
+    "remoteok": "Remote OK",
+    "arbeitnow": "Arbeitnow",
+    "jsearch": "JSearch",
+    "jooble": "Jooble",
+    "greenhouse": "Greenhouse",
+    "lever": "Lever",
+    "rozee": "Rozee.pk",
+    "custom_json": "Custom API",
+    "manual": "Manual import"
+  }
+}
