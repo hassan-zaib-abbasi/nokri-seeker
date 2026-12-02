@@ -97,5 +97,17 @@
   },
   "validation": {
     "required": "Required"
+  },
+  "platformFilter": "Platform:",
+  "allPlatforms": "All ({{count}})",
+  "platformCount": "{{name}} ({{count}})",
+  "platforms": {
+    "indeed": "Indeed",
+    "upwork": "Upwork",
+    "linkedin": "LinkedIn",
+    "rozee": "Rozee.pk",
+    "email": "Email",
+    "company site": "Company site",
+    "other": "Other"
   }
 }

@@ -212,10 +212,15 @@ class ApplicationsService:
         return _view(await self._repository.get(user_id, application_id))
 
     async def search(
-        self, user_id: str, statuses: list[ApplicationStatus], text: str | None, params: PageParams
+        self,
+        user_id: str,
+        statuses: list[ApplicationStatus],
+        text: str | None,
+        params: PageParams,
+        platforms: list[str] | None = None,
     ) -> Page[ApplicationView]:
         docs, total = await self._repository.search(
-            user_id, [s.value for s in statuses], text, params
+            user_id, [s.value for s in statuses], text, params, platforms
         )
         return Page(
             items=[_view(d) for d in docs],
@@ -224,8 +229,13 @@ class ApplicationsService:
             page_size=params.page_size,
         )
 
-    async def board(self, user_id: str, text: str | None) -> dict[str, list[ApplicationView]]:
-        docs, _ = await self._repository.search(user_id, [], text, None)
+    async def platforms(self, user_id: str) -> dict[str, int]:
+        return await self._repository.counts_by_platform(user_id)
+
+    async def board(
+        self, user_id: str, text: str | None, platforms: list[str] | None = None
+    ) -> dict[str, list[ApplicationView]]:
+        docs, _ = await self._repository.search(user_id, [], text, None, platforms)
         board: dict[str, list[ApplicationView]] = {s.value: [] for s in ApplicationStatus}
         for doc in docs:
             board[doc["status"]].append(_view(doc))

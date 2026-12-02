@@ -78,3 +78,32 @@ async def test_agent_changes_are_logged_with_their_source_and_only_for_me(
 
 async def test_activity_needs_sign_in(client: httpx.AsyncClient) -> None:
     assert (await client.get("/activity")).status_code == 401
+
+
+async def test_applications_filter_by_platform(
+    client: httpx.AsyncClient, user_account: Account
+) -> None:
+    token = await login(client, user_account)
+    for title, platform in (("PHP Dev", "indeed"), ("Laravel Dev", "indeed"), ("MERN", "upwork")):
+        created = await client.post(
+            "/applications",
+            json={"job": {"title": title, "company": "Acme"}, "platform": platform},
+            headers=bearer(token),
+        )
+        assert created.status_code == 201, created.text
+
+    counts = await client.get("/applications/platforms", headers=bearer(token))
+    assert counts.json() == {"indeed": 2, "upwork": 1}
+
+    listed = await client.get("/applications", params={"platform": "upwork"}, headers=bearer(token))
+    assert [a["job"]["title"] for a in listed.json()["items"]] == ["MERN"]
+
+    board = (
+        await client.get(
+            "/applications/board", params={"platform": "indeed"}, headers=bearer(token)
+        )
+    ).json()
+    assert sorted(a["job"]["title"] for col in board.values() for a in col) == [
+        "Laravel Dev",
+        "PHP Dev",
+    ]

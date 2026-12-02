@@ -65,11 +65,18 @@ class ApplicationsRepository:
         await self.reminders.delete_many({"user_id": user_id, "application_id": application_id})
 
     async def search(
-        self, user_id: str, statuses: list[str], text: str | None, params: PageParams | None
+        self,
+        user_id: str,
+        statuses: list[str],
+        text: str | None,
+        params: PageParams | None,
+        platforms: list[str] | None = None,
     ) -> tuple[list[Document], int]:
         query: Document = {"user_id": user_id}
         if statuses:
             query["status"] = {"$in": statuses}
+        if platforms:
+            query["platform"] = {"$in": platforms}
         if text:
             pattern = {"$regex": re.escape(text), "$options": "i"}
             query["$or"] = [
@@ -83,6 +90,14 @@ class ApplicationsRepository:
             cursor = cursor.skip(params.skip).limit(params.page_size)
         docs = await cursor.to_list(length=None)
         return docs, await self.applications.count_documents(query)
+
+    async def counts_by_platform(self, user_id: str) -> dict[str, int]:
+        pipeline: list[Document] = [
+            {"$match": {"user_id": user_id}},
+            {"$group": {"_id": "$platform", "count": {"$sum": 1}}},
+        ]
+        rows = await (await self.applications.aggregate(pipeline)).to_list(length=None)
+        return {(r["_id"] or "other"): r["count"] for r in rows}
 
     async def counts_by_status(self, user_id: str | None) -> dict[str, int]:
         match: Document = {"user_id": user_id} if user_id else {}

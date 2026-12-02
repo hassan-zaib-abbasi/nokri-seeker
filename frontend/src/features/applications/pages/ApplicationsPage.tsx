@@ -1,6 +1,7 @@
 import {
   Badge,
   Button,
+  Chip,
   Group,
   MultiSelect,
   Pagination,
@@ -15,6 +16,7 @@ import { useDebouncedValue, useDisclosure } from '@mantine/hooks';
 import { IconFileTypeDocx, IconFileTypePdf, IconPlus, IconSearch } from '@tabler/icons-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useSearchParams } from 'react-router';
 import { downloadFile } from '@/shared/files/download';
 import { formatDateTime } from '@/shared/lib/format';
 import { ErrorAlert } from '@/shared/ui/ErrorAlert';
@@ -22,7 +24,13 @@ import { FullPageLoader } from '@/shared/ui/FullPageLoader';
 import { notifyError } from '@/shared/ui/notify';
 import { PageHeader } from '@/shared/ui/PageHeader';
 import { useErrorMessage } from '@/shared/ui/useErrorMessage';
-import { STATUSES, useApplicationList, useBoard, type ApplicationStatus } from '../api';
+import {
+  STATUSES,
+  useApplicationList,
+  useBoard,
+  usePlatformCounts,
+  type ApplicationStatus,
+} from '../api';
 import { ApplicationDrawer } from '../components/ApplicationDrawer';
 import { KanbanBoard } from '../components/KanbanBoard';
 import { NewApplicationModal } from '../components/NewApplicationModal';
@@ -38,9 +46,21 @@ const ApplicationsPage = () => {
   const [page, setPage] = useState(1);
   const [openId, setOpenId] = useState<string | null>(null);
   const [newOpened, newModal] = useDisclosure();
-  const board = useBoard(debounced);
+  const [params, setParams] = useSearchParams();
+  const platform = params.get('platform');
+  const setPlatform = (value: string | null) => {
+    const next = new URLSearchParams(params);
+    if (value) next.set('platform', value);
+    else next.delete('platform');
+    setParams(next, { replace: true });
+    setPage(1);
+  };
+  const platforms = usePlatformCounts();
+  const platformEntries = Object.entries(platforms.data ?? {}).sort((a, b) => b[1] - a[1]);
+  const allCount = platformEntries.reduce((sum, [, n]) => sum + n, 0);
+  const board = useBoard(debounced, platform);
   const cvs = useCvOptions();
-  const list = useApplicationList(debounced, statuses, page);
+  const list = useApplicationList(debounced, statuses, page, platform);
   const totalPages = list.data ? Math.ceil(list.data.total / list.data.page_size) : 0;
 
   const exportAs = (format: 'pdf' | 'docx') => {
@@ -105,6 +125,29 @@ const ApplicationsPage = () => {
           />
         )}
       </Group>
+      {platformEntries.length > 1 && (
+        <Group gap="xs">
+          <Text size="sm" c="dimmed">
+            {t('platformFilter')}
+          </Text>
+          <Chip.Group
+            value={platform ?? 'all'}
+            onChange={(value) => setPlatform(value === 'all' ? null : value)}
+          >
+            <Chip value="all" size="sm">
+              {t('allPlatforms', { count: allCount })}
+            </Chip>
+            {platformEntries.map(([name, count]) => (
+              <Chip key={name} value={name} size="sm">
+                {t('platformCount', {
+                  name: t(`platforms.${name}`, { defaultValue: name }),
+                  count,
+                })}
+              </Chip>
+            ))}
+          </Chip.Group>
+        </Group>
+      )}
       <ErrorAlert error={board.error ?? list.error} />
       {view === 'board' ? (
         board.data ? (

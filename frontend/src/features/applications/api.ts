@@ -66,27 +66,39 @@ const useInvalidate = () => {
     ]);
 };
 
-export const useBoard = (search: string) =>
+export const usePlatformCounts = () =>
   useQuery({
-    queryKey: [...KEY, 'board', search],
+    queryKey: [...KEY, 'platforms'],
+    queryFn: async () => (await http.get<Record<string, number>>('/applications/platforms')).data,
+  });
+
+export const useBoard = (search: string, platform: string | null = null) =>
+  useQuery({
+    queryKey: [...KEY, 'board', search, platform],
     queryFn: async () =>
       (
         await http.get<Record<ApplicationStatus, Application[]>>('/applications/board', {
-          params: { search: search || undefined },
+          params: { search: search || undefined, platform: platform ?? undefined },
         })
       ).data,
     placeholderData: keepPreviousData,
   });
 
-export const useApplicationList = (search: string, statuses: ApplicationStatus[], page: number) =>
+export const useApplicationList = (
+  search: string,
+  statuses: ApplicationStatus[],
+  page: number,
+  platform: string | null = null,
+) =>
   useQuery({
-    queryKey: [...KEY, 'list', search, statuses, page],
+    queryKey: [...KEY, 'list', search, statuses, page, platform],
     queryFn: async () =>
       (
         await http.get<Page<Application>>('/applications', {
           params: {
             search: search || undefined,
             status: statuses.length ? statuses : undefined,
+            platform: platform ?? undefined,
             page,
           },
           paramsSerializer: { indexes: null },

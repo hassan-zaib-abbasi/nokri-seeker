@@ -60,8 +60,9 @@ async def list_applications(
     params: PageParamsDep,
     statuses: Annotated[list[ApplicationStatus] | None, Query(alias="status")] = None,
     search: Annotated[str | None, Query(max_length=200)] = None,
+    platforms: Annotated[list[str] | None, Query(alias="platform", max_length=20)] = None,
 ) -> Page[ApplicationView]:
-    return await service.search(principal.user_id, statuses or [], search, params)
+    return await service.search(principal.user_id, statuses or [], search, params, platforms)
 
 
 @router.get("/applications/board", response_model=dict[str, list[ApplicationView]])
@@ -69,8 +70,15 @@ async def board(
     principal: CurrentPrincipal,
     service: ServiceDep,
     search: Annotated[str | None, Query(max_length=200)] = None,
+    platforms: Annotated[list[str] | None, Query(alias="platform", max_length=20)] = None,
 ) -> dict[str, list[ApplicationView]]:
-    return await service.board(principal.user_id, search)
+    return await service.board(principal.user_id, search, platforms)
+
+
+@router.get("/applications/platforms", response_model=dict[str, int])
+async def platform_counts(principal: CurrentPrincipal, service: ServiceDep) -> dict[str, int]:
+    """How many applications the user has on each platform (for the filter labels)."""
+    return await service.platforms(principal.user_id)
 
 
 @router.get("/applications/export")
