@@ -85,6 +85,10 @@ class AnthropicProvider(AIProvider):
         }
         if output_config:
             params["output_config"] = output_config
+        if request.tools:
+            params["tools"] = request.tools
+            # Agent loops resend a growing prefix: cache up to the last block automatically.
+            params["cache_control"] = {"type": "ephemeral"}
         return params
 
     async def complete(self, request: AIRequest) -> AIResponse:
@@ -135,4 +139,5 @@ class AnthropicProvider(AIProvider):
             stop_reason=message.stop_reason,
             usage=usage,
             request_id=getattr(message, "_request_id", None),
+            content=[block.to_dict() for block in message.content] if request.tools else [],
         )

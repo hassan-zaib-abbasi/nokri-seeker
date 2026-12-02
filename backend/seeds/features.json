@@ -28,5 +28,15 @@
     "key": "automation",
     "name": "Auto-apply",
     "description": "Rules that search Indeed in your own browser, apply with the CV you choose per keyword, and log every application."
+  },
+  {
+    "key": "assistant",
+    "name": "Assistant chat",
+    "description": "Tell the AI assistant what to do: it searches, runs auto-apply, drafts and sends recruiter email and keeps your tracker up to date."
+  },
+  {
+    "key": "mcp",
+    "name": "MCP access",
+    "description": "Connect Claude Code, Claude Desktop or other MCP clients to your Nokri Seeker data with personal access keys."
   }
 ]

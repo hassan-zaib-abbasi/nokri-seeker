@@ -4,6 +4,8 @@ from typing import Any, Protocol
 
 from pydantic import BaseModel, Field
 
+from app.core.pagination import Page, PageParams
+
 
 class ApplicationStatus(str, Enum):
     SAVED = "saved"
@@ -94,6 +96,21 @@ class ReminderInput(BaseModel):
 
 class ApplicationsPort(Protocol):
     async def get(self, user_id: str, application_id: str) -> ApplicationView: ...
+
+    async def search(
+        self, user_id: str, statuses: list[ApplicationStatus], text: str | None, params: PageParams
+    ) -> Page[ApplicationView]: ...
+
+    async def set_status(
+        self,
+        user_id: str,
+        application_id: str,
+        status: ApplicationStatus,
+        note: str | None,
+        at: datetime | None,
+    ) -> ApplicationView: ...
+
+    async def add_note(self, user_id: str, application_id: str, text: str) -> ApplicationView: ...
 
     async def create_from_snapshot(
         self,

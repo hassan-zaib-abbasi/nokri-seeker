@@ -101,6 +101,7 @@ modules = [
     "app.modules.email",
     "app.modules.billing",
     "app.modules.automation",
+    "app.modules.assistant",
 ]
 ignore_imports = [
     "app.modules.** -> app.modules.*.public",

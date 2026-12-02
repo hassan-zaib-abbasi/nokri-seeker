@@ -201,6 +201,11 @@ class Settings(BaseSettings):
     AUTOMATION_RETENTION_INTERVAL_MINUTES: int = Field(gt=0)
     AUTOMATION_RUN_RETENTION_DAYS: int = Field(gt=0)
 
+    ASSISTANT_MAX_STEPS: int = Field(ge=1, le=50)
+    ASSISTANT_TOOL_RESULT_MAX_CHARS: int = Field(ge=1000)
+    RATE_LIMIT_ASSISTANT: str
+    RATE_LIMIT_MCP: str
+
     FIRST_ADMIN_EMAIL: str | None = None
     FIRST_ADMIN_PASSWORD: SecretStr | None = None
     FIRST_ADMIN_FULL_NAME: str | None = None

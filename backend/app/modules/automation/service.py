@@ -266,6 +266,20 @@ class AutomationService:
     async def applied_since(self, user_id: str, since: datetime) -> int:
         return await self._applied.count_since(user_id, since)
 
+    # -- port helpers (used by the MCP module) -------------------------------------------
+
+    async def start_run(self, user_id: str, rule_ids: list[str], dry_run: bool) -> RunView:
+        return await self.start(user_id, StartRun(rule_ids=rule_ids, dry_run=dry_run), "mcp")
+
+    async def recent_runs(self, user_id: str, limit: int) -> list[RunView]:
+        page = await self.runs(user_id, PageParams(page=1, page_size=limit))
+        return page.items
+
+    async def decide_run(
+        self, user_id: str, run_id: str, approve: list[str], reject: list[str]
+    ) -> RunView:
+        return await self.decide(user_id, run_id, Decisions(approve=approve, reject=reject))
+
     # -- execution -------------------------------------------------------------------------
 
     async def process_queue(self, limit: int) -> int:

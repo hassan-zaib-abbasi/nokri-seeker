@@ -30,6 +30,8 @@ class AIRequest:
     effort: str | None = None
     json_schema: dict[str, Any] | None = None
     fallbacks: bool = False
+    tools: list[dict[str, Any]] | None = None
+    """Client tool definitions; when set the response carries raw content blocks."""
 
 
 @dataclass(frozen=True)
@@ -39,6 +41,8 @@ class AIResponse:
     stop_reason: str | None
     usage: TokenUsage = field(default_factory=TokenUsage)
     request_id: str | None = None
+    content: list[dict[str, Any]] = field(default_factory=list)
+    """Every content block as sent by the API (thinking, text, tool_use...), to replay unchanged."""
 
 
 class AIProviderError(AppError):

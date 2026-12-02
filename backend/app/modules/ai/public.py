@@ -22,7 +22,32 @@ class AIResult(Generic[T]):
     quota_warning: bool
 
 
+@dataclass(frozen=True)
+class AITurn:
+    """One model turn of a tool-using conversation."""
+
+    content: list[dict[str, Any]]
+    """Raw content blocks; append them to the history unchanged (thinking blocks included)."""
+    text: str
+    stop_reason: str | None
+    model: str
+    cost_usd: float
+    quota_warning: bool
+
+
 class AIPort(Protocol):
+    async def converse(
+        self,
+        *,
+        feature: str,
+        user_id: str | None,
+        system: str,
+        messages: list[dict[str, Any]],
+        tools: list[dict[str, Any]],
+        model: str | None = None,
+        effort: str | None = None,
+    ) -> AITurn: ...
+
     async def run(
         self,
         *,
@@ -43,4 +68,5 @@ __all__ = [
     "AIProviderError",
     "AIRefusalError",
     "AIResult",
+    "AITurn",
 ]

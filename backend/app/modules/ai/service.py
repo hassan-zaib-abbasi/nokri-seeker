@@ -23,7 +23,7 @@ from app.modules.ai.providers.base import (
     TokenUsage,
     ai_providers,
 )
-from app.modules.ai.public import AIOutputInvalidError, AIResult
+from app.modules.ai.public import AIOutputInvalidError, AIResult, AITurn
 from app.modules.ai.repository import AICacheRepository
 from app.modules.ai.schema import (
     extract_json,
@@ -177,6 +177,75 @@ class AIService:
         except AIProviderError as exc:
             await self._record_failure(exc, route, request_id, user_id, feature, started, prompt)
             raise
+
+    async def converse(
+        self,
+        *,
+        feature: str,
+        user_id: str | None,
+        system: str,
+        messages: list[dict[str, Any]],
+        tools: list[dict[str, Any]],
+        model: str | None = None,
+        effort: str | None = None,
+    ) -> AITurn:
+        """One turn of a tool-using conversation: routing, quota and usage logging as `run`.
+
+        `model` and `effort` override the route (per-user preferences); the caller only passes
+        models from the configured tiers.
+        """
+        route = await self._config.route(feature)
+        if model or effort:
+            route = route.model_copy(
+                update={"model": model or route.model, "effort": effort or route.effort}
+            )
+        if not route.enabled:
+            raise AIFeatureDisabledError(
+                "This AI feature is turned off", details={"feature": feature}
+            )
+        quota = await self._usage.check(user_id, feature)
+        provider = await self.provider(route.provider)
+        request_id = uuid.uuid4().hex
+        last_user = next((m["content"] for m in reversed(messages) if m.get("role") == "user"), "")
+        prompt_log = last_user if isinstance(last_user, str) else json.dumps(last_user)[:4000]
+        started = time.perf_counter()
+        try:
+            response = await provider.complete(
+                AIRequest(
+                    model=route.model,
+                    system=[SystemBlock(system, cache=True)],
+                    messages=messages,
+                    max_tokens=route.max_tokens,
+                    effort=route.effort,
+                    fallbacks=route.fallbacks,
+                    tools=tools,
+                )
+            )
+        except AIProviderError as exc:
+            await self._record_failure(
+                exc, route, request_id, user_id, feature, started, prompt_log
+            )
+            raise
+        cost = await self._record(
+            request_id=request_id,
+            user_id=user_id,
+            feature=feature,
+            provider=route.provider,
+            model=response.model,
+            status=UsageStatus.SUCCESS,
+            usage=response.usage,
+            latency_ms=(time.perf_counter() - started) * 1000,
+            prompt=prompt_log,
+            response=response.text,
+        )
+        return AITurn(
+            content=response.content,
+            text=response.text,
+            stop_reason=response.stop_reason,
+            model=response.model,
+            cost_usd=cost,
+            quota_warning=quota.warning,
+        )
 
     async def run(
         self,

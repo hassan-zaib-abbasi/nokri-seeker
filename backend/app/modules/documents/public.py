@@ -4,6 +4,7 @@ from typing import Any, Protocol
 
 from pydantic import BaseModel
 
+from app.core.pagination import Page, PageParams
 from app.modules.documents.toolkit.models import ParsedDocument
 
 
@@ -64,6 +65,10 @@ class TemplateView(BaseModel):
 
 class DocumentsPort(Protocol):
     async def get(self, user_id: str, document_id: str) -> DocumentView: ...
+
+    async def search(
+        self, user_id: str, kind: DocumentKind | None, search: str | None, params: PageParams
+    ) -> Page[DocumentView]: ...
 
     async def get_file(self, user_id: str, document_id: str) -> StoredFile: ...
 

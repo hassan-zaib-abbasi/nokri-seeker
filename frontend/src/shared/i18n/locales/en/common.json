@@ -11,6 +11,8 @@
     "connections": "Connections",
     "applications": "Applications",
     "automation": "Auto-apply",
+    "assistant": "Assistant",
+    "mcp": "MCP access",
     "cvStudio": "CV Studio",
     "plan": "Plan & billing"
   },

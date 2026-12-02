@@ -1,0 +1,73 @@
+{
+  "title": "Assistant",
+  "subtitle": "Tell it what to do. It searches, runs auto-apply, drafts and sends recruiter email after you approve, and keeps your tracker up to date.",
+  "tabs": { "chat": "Chat", "settings": "My AI settings" },
+  "threads": {
+    "new": "New conversation",
+    "empty": "No conversations yet.",
+    "delete": "Delete conversation",
+    "confirmDelete": "Delete this conversation?"
+  },
+  "chat": {
+    "placeholder": "e.g. Run my PHP rule as a dry run and show me what it finds",
+    "send": "Send",
+    "working": "Working…",
+    "start": "Start a conversation to give the assistant a task.",
+    "examples": "Try:",
+    "example1": "What did I apply to this week, and has anyone replied?",
+    "example2": "Run my PHP / Laravel auto-apply rule and show me the jobs it finds.",
+    "example3": "I applied to Arete by email for a PHP role. Track it and check for replies.",
+    "example4": "Draft a follow-up email for my Nexttechinc application.",
+    "cost": "Cost so far: ${{cost}}",
+    "toolCall": "Used {{tool}}",
+    "toolError": "{{tool}} failed",
+    "error": "Something went wrong"
+  },
+  "settings": {
+    "instructions": "Your instructions to the assistant",
+    "instructionsHint": "Added to the assistant's prompt for every conversation: tone, language, priorities, facts it should know. The built-in safety rules always apply first.",
+    "instructionsPlaceholder": "e.g. Prefer PHP/Laravel roles in Islamabad. Never apply below Rs 200,000/month. Keep replies short.",
+    "model": "Model",
+    "quality": "Quality",
+    "fast": "Fast",
+    "effort": "Effort",
+    "effortDefault": "Default ({{effort}})",
+    "effortOptions": {
+      "low": "Low (fastest, cheapest)",
+      "medium": "Medium",
+      "high": "High (most careful)"
+    },
+    "usingModel": "Uses {{model}}",
+    "basePrompt": "Built-in prompt (always first)",
+    "save": "Save settings",
+    "saved": "Settings saved"
+  },
+  "mcp": {
+    "title": "MCP access",
+    "subtitle": "Connect Claude Code, Claude Desktop or any MCP client to your Nokri Seeker data with a personal key.",
+    "endpoint": "Server URL",
+    "keys": "Access keys",
+    "newKey": "New key",
+    "name": "Key name",
+    "scope": "Access",
+    "scopeWrite": "Read and make changes",
+    "scopeRead": "Read only",
+    "create": "Create key",
+    "tokenOnce": "Copy this key now. It is shown only once.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "revoke": "Revoke",
+    "confirmRevoke": "Revoke this key? Clients using it stop working.",
+    "revoked": "Revoked",
+    "lastUsed": "Last used {{when}}",
+    "neverUsed": "Never used",
+    "emptyKeys": "No keys yet.",
+    "connect": "Connect a client",
+    "claudeCode": "Claude Code",
+    "claudeDesktop": "Claude Desktop (claude_desktop_config.json)",
+    "tools": "Tools",
+    "write": "changes data",
+    "destructive": "sends email",
+    "unavailable": "not in your plan"
+  }
+}

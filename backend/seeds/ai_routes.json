@@ -10,5 +10,6 @@
   {"feature": "fact_check", "description": "Hallucination guard: check generated text against the profile", "tier": "bulk", "max_tokens": 8000, "effort": "low", "fallbacks": true},
   {"feature": "email_draft", "description": "Draft a recruiter email", "tier": "writing", "max_tokens": 6000, "effort": "medium", "fallbacks": true},
   {"feature": "follow_up_draft", "description": "Draft a follow-up email", "tier": "writing", "max_tokens": 4000, "effort": "medium", "fallbacks": true},
-  {"feature": "interview_prep", "description": "Likely questions and STAR answers", "tier": "writing", "max_tokens": 16000, "effort": "high", "fallbacks": true}
+  {"feature": "interview_prep", "description": "Likely questions and STAR answers", "tier": "writing", "max_tokens": 16000, "effort": "high", "fallbacks": true},
+  {"feature": "assistant", "description": "Chat agent that uses the app's tools (jobs, applications, email, auto-apply)", "tier": "writing", "max_tokens": 16000, "effort": "medium", "fallbacks": true}
 ]

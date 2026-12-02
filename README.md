@@ -222,6 +222,28 @@ Settings: `AUTOMATION_*` in `.env` (`AUTOMATION_RUN_INLINE=true` executes runs i
 Job boards' terms restrict automation. Keep caps modest, prefer `approve_first`, and tell users
 their board account is theirs to risk.
 
+## 8. Assistant chat and MCP access (the `assistant` module)
+
+One tool catalogue (`app/modules/assistant/tools.py`) powers two surfaces. Every tool names the
+plan feature it needs and whether it changes data; handlers use only other modules' public ports.
+
+- **Assistant** (`/assistant`, feature `assistant`): a chat where the user gives tasks in plain
+  language. The agent loop runs server-side on the AI module (`AIPort.converse`, route
+  `assistant`, Claude with tool use, quotas and usage logged like every other AI call): model
+  turn, run the tools it asked for, repeat, up to `ASSISTANT_MAX_STEPS`. Runs in the background;
+  the UI polls the conversation. History is append-only so thinking blocks replay unchanged.
+  Emails are sent only after the user approves the exact draft in the chat.
+- **My AI settings** (Assistant → My AI settings): per-user instructions appended to the
+  built-in prompt (which always comes first), model (Quality = `AI_MODEL_WRITING`, Fast =
+  `AI_MODEL_BULK`) and effort.
+- **MCP access** (`/mcp`, feature `mcp`): personal keys (`nsk_…`, stored as hashes, read-only or
+  read-write, revocable). The MCP endpoint is `POST {API_PREFIX}/mcp` (Streamable HTTP,
+  stateless JSON-RPC). Connect Claude Code with:
+  `claude mcp add --transport http nokri-seeker http://127.0.0.1:9000/api/v1/mcp --header "Authorization: Bearer nsk_…"`
+
+Settings: `ASSISTANT_MAX_STEPS`, `ASSISTANT_TOOL_RESULT_MAX_CHARS`, `RATE_LIMIT_ASSISTANT`,
+`RATE_LIMIT_MCP`.
+
 ## Roadmap
 
 | Phase | Scope |
