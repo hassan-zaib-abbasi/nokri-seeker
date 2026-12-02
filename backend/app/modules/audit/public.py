@@ -25,11 +25,13 @@ class AuditFilters(BaseModel):
     target_id: str | None = None
     date_from: datetime | None = None
     date_to: datetime | None = None
+    action_prefix: str | None = None
+    source: str | None = None
 
 
 class AuditRecord(BaseModel):
     actor_id: str
-    actor_email: str
+    actor_email: str = ""
     action: str
     target_type: str
     target_id: str | None = None
@@ -38,6 +40,12 @@ class AuditRecord(BaseModel):
 
 
 class AuditPort(Protocol):
-    async def record(self, entry: AuditRecord) -> None: ...
+    async def record(self, entry: AuditRecord) -> None:
+        """Store an entry. `changes["source"]` defaults to the current activity source."""
+        ...
+
+    async def record_quietly(self, entry: AuditRecord) -> None:
+        """Like `record`, but a storage failure is logged instead of failing the caller."""
+        ...
 
     async def search(self, filters: AuditFilters, params: PageParams) -> Page[AuditEntry]: ...

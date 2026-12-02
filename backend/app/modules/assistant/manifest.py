@@ -15,6 +15,7 @@ from app.modules.assistant.repository import (
 from app.modules.assistant.router import chat_router, keys_router
 from app.modules.assistant.service import AssistantService
 from app.modules.assistant.tools import Ports
+from app.modules.audit.public import AuditPort
 from app.modules.automation.public import AutomationPort
 from app.modules.documents.public import DocumentsPort
 from app.modules.email.public import EmailPort
@@ -40,6 +41,7 @@ def register(container: Container) -> None:
                 email=c.resolve(EmailPort),  # type: ignore[type-abstract]
                 automation=c.resolve(AutomationPort),  # type: ignore[type-abstract]
                 users=c.resolve(UsersPort),  # type: ignore[type-abstract]
+                audit=c.resolve(AuditPort),  # type: ignore[type-abstract]
             ),
             ai=c.resolve(AIPort),  # type: ignore[type-abstract]
             users=c.resolve(UsersPort),  # type: ignore[type-abstract]
@@ -56,7 +58,7 @@ async def on_startup(container: Container) -> None:
 
 manifest = ModuleManifest(
     name="assistant",
-    depends_on=["ai", "applications", "automation", "documents", "email", "jobs", "users"],
+    depends_on=["audit", "ai", "applications", "automation", "documents", "email", "jobs", "users"],
     routers=[chat_router, keys_router, mcp_router],
     register=register,
     on_startup=on_startup,

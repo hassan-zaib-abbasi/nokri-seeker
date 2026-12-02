@@ -18,6 +18,7 @@ from app.modules.applications.public import (
     ReminderView,
 )
 from app.modules.applications.repository import ApplicationsRepository
+from app.modules.audit.public import AuditPort, AuditRecord
 from app.modules.documents.public import TemplateKind, TemplatesPort
 from app.modules.jobs.public import JobsPort, JobView
 from app.modules.matching.public import MatchingPort
@@ -88,8 +89,10 @@ class ApplicationsService:
         matching: MatchingPort,
         settings: SystemSettingsPort,
         templates: TemplatesPort,
+        audit: AuditPort,
     ) -> None:
         self._repository = repository
+        self._audit = audit
         self._jobs = jobs
         self._matching = matching
         self._settings = settings
@@ -142,7 +145,31 @@ class ApplicationsService:
         )
         if data.status is ApplicationStatus.APPLIED:
             await self._schedule_follow_up(user_id, str(doc["_id"]), snapshot, now)
+        await self._log(
+            user_id,
+            "application.created",
+            str(doc["_id"]),
+            {
+                "title": snapshot.title,
+                "company": snapshot.company,
+                "status": data.status.value,
+                "platform": doc["platform"],
+            },
+        )
         return _view(doc)
+
+    async def _log(
+        self, user_id: str, action: str, application_id: str, changes: dict[str, Any]
+    ) -> None:
+        await self._audit.record_quietly(
+            AuditRecord(
+                actor_id=user_id,
+                action=action,
+                target_type="application",
+                target_id=application_id,
+                changes=changes,
+            )
+        )
 
     async def create_from_snapshot(
         self,
@@ -241,6 +268,17 @@ class ApplicationsService:
             await self._repository.dismiss_pending(
                 user_id, application_id, ReminderKind.FOLLOW_UP.value
             )
+        await self._log(
+            user_id,
+            "application.status_changed",
+            application_id,
+            {
+                "title": doc["job"].get("title"),
+                "company": doc["job"].get("company"),
+                "from": current.get("status"),
+                "to": status.value,
+            },
+        )
         return _view(doc)
 
     async def add_note(self, user_id: str, application_id: str, text: str) -> ApplicationView:
@@ -257,7 +295,14 @@ class ApplicationsService:
         return _view(await self._repository.pull_note(user_id, application_id, note_id))
 
     async def delete(self, user_id: str, application_id: str) -> None:
+        current = await self._repository.get(user_id, application_id)
         await self._repository.delete(user_id, application_id)
+        await self._log(
+            user_id,
+            "application.deleted",
+            application_id,
+            {"title": current["job"].get("title"), "company": current["job"].get("company")},
+        )
 
     async def attach(
         self, user_id: str, application_id: str, field: str, value: str, event: str

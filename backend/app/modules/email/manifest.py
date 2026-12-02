@@ -6,6 +6,7 @@ from app.core.db import MongoConnection
 from app.core.modules import ModuleManifest
 from app.modules.ai.public import AIPort
 from app.modules.applications.public import ApplicationsPort
+from app.modules.audit.public import AuditPort
 from app.modules.candidate.public import CandidatePort
 from app.modules.documents.public import DocumentsPort
 from app.modules.email.public import EmailPort
@@ -29,6 +30,7 @@ def register(container: Container) -> None:
             candidate=c.resolve(CandidatePort),  # type: ignore[type-abstract]
             ai=c.resolve(AIPort),  # type: ignore[type-abstract]
             system=c.resolve(SystemSettingsPort),  # type: ignore[type-abstract]
+            audit=c.resolve(AuditPort),  # type: ignore[type-abstract]
         )
 
     container.register(EmailService, build)
@@ -41,7 +43,7 @@ async def on_startup(container: Container) -> None:
 
 manifest = ModuleManifest(
     name="email",
-    depends_on=["applications", "documents", "candidate", "cv", "ai", "system_settings"],
+    depends_on=["audit", "applications", "documents", "candidate", "cv", "ai", "system_settings"],
     routers=[router],
     register=register,
     on_startup=on_startup,

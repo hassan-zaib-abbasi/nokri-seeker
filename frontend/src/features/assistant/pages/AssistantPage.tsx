@@ -161,7 +161,7 @@ const ChatTab = () => {
           >
             {t('threads.new')}
           </Button>
-          <ScrollArea.Autosize mah={560}>
+          <ScrollArea.Autosize mah="calc(100dvh - 300px)">
             {threads.data?.map((item) => (
               <NavLink
                 key={item.id}
@@ -201,9 +201,9 @@ const ChatTab = () => {
         </Stack>
       </Grid.Col>
       <Grid.Col span={{ base: 12, md: 9 }}>
-        <Paper withBorder p="md">
-          <Stack>
-            <ScrollArea h={520} viewportRef={viewport}>
+        <Paper withBorder p="md" h="calc(100dvh - 240px)" mih={360}>
+          <Stack h="100%" gap="sm">
+            <ScrollArea style={{ flex: 1, minHeight: 0 }} viewportRef={viewport}>
               <Stack gap="sm" pr="sm">
                 <ErrorAlert error={thread.error} />
                 {!thread.data?.events.length && (

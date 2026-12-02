@@ -4,6 +4,7 @@ Each tool names the plan feature it needs and whether it changes anything. Handl
 other modules' public ports, run as the calling user, and return JSON-serialisable data.
 """
 
+import json
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from typing import Any
@@ -19,6 +20,7 @@ from app.modules.applications.public import (
     Channel,
     JobSnapshot,
 )
+from app.modules.audit.public import AuditPort, AuditRecord
 from app.modules.automation.public import AutomationPort
 from app.modules.documents.public import DocumentKind, DocumentsPort
 from app.modules.email.public import DraftRequest, EmailKind, EmailPort, MessageInput, Recipient
@@ -31,6 +33,7 @@ DESCRIPTION_CHARS = 1200
 
 @dataclass(frozen=True)
 class Ports:
+    audit: AuditPort
     applications: ApplicationsPort
     jobs: JobsPort
     documents: DocumentsPort
@@ -653,4 +656,31 @@ async def call(ctx: ToolContext, name: str, args: dict[str, Any]) -> Any:
         raise PermissionDeniedError(
             f"'{name}' makes changes; this key is read-only", code="read_only_key"
         )
-    return _dump(await tool.handler(ctx, args))
+    if not tool.write:
+        return _dump(await tool.handler(ctx, args))
+    try:
+        output = _dump(await tool.handler(ctx, args))
+    except Exception as exc:
+        await _audit_tool(ctx, name, args, error=str(exc)[:300] or type(exc).__name__)
+        raise
+    await _audit_tool(ctx, name, args, error=None)
+    return output
+
+
+async def _audit_tool(ctx: ToolContext, name: str, args: dict[str, Any], error: str | None) -> None:
+    """Every change an agent makes is logged under the user, with the agent as its source."""
+    text = json.dumps(args, ensure_ascii=False, default=str)
+    await ctx.ports.audit.record_quietly(
+        AuditRecord(
+            actor_id=ctx.user_id,
+            action="agent.tool_call",
+            target_type="tool",
+            target_id=name,
+            changes={
+                "tool": name,
+                "input": text if len(text) <= 500 else text[:500] + "…",
+                "ok": error is None,
+                "error": error,
+            },
+        )
+    )

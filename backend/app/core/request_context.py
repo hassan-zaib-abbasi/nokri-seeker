@@ -16,6 +16,20 @@ def get_request_id() -> str | None:
     return _request_id.get()
 
 
+# Where the current action came from ("app", "assistant", "mcp", "auto-apply"). Audit entries
+# record it so a user can tell what they did themselves from what an agent did for them.
+_activity_source: ContextVar[str] = ContextVar("activity_source", default="app")
+
+
+def get_activity_source() -> str:
+    return _activity_source.get()
+
+
+def set_activity_source(source: str) -> None:
+    """Set the source for the rest of the current task (each asyncio task has its own copy)."""
+    _activity_source.set(source)
+
+
 class RequestContextMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next: RequestResponseEndpoint) -> Response:
         request_id = request.headers.get(REQUEST_ID_HEADER) or uuid.uuid4().hex

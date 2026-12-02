@@ -1,0 +1,64 @@
+{
+  "title": "Activity",
+  "subtitle": "Everything done on your account: by you, by the assistant, through MCP and by auto-apply. Plus every email sent and received.",
+  "tabs": { "log": "Activity log", "emails": "Emails" },
+  "filters": { "allCategories": "All activity", "allSources": "All sources" },
+  "total_one": "{{count}} entry",
+  "total_other": "{{count}} entries",
+  "empty": "No activity yet.",
+  "categories": {
+    "application": "Applications",
+    "email": "Emails",
+    "auto_apply": "Auto-apply",
+    "agent": "Agent actions",
+    "access": "MCP keys",
+    "settings": "Settings"
+  },
+  "sources": {
+    "app": "You",
+    "assistant": "Assistant",
+    "mcp": "MCP client",
+    "auto-apply": "Auto-apply"
+  },
+  "actions": {
+    "application": {
+      "created": "Added application: {{title}} at {{company}}",
+      "status_changed": "{{title}} at {{company}}: {{from}} → {{to}}",
+      "deleted": "Deleted application: {{title}} at {{company}}"
+    },
+    "email": {
+      "sent": "Email sent to {{to}}: {{subject}}",
+      "failed": "Email to {{to}} failed: {{error}}",
+      "reply_received": "Reply from {{from}}: {{subject}}"
+    },
+    "auto_apply": {
+      "run_started": "Auto-apply run started ({{rules}})",
+      "applied": "Applied via auto-apply: {{title}} at {{company}}",
+      "decided": "Reviewed auto-apply jobs: {{approved}} approved, {{rejected}} rejected"
+    },
+    "agent": { "tool_call": "Agent used {{tool}}" },
+    "access": {
+      "key_created": "MCP key created: {{name}} ({{scope}})",
+      "key_revoked": "MCP key revoked: {{name}}"
+    },
+    "settings": { "ai_updated": "AI settings updated" }
+  },
+  "emails": {
+    "to": "To {{who}}",
+    "from": "From {{who}}",
+    "noRecipient": "no recipient",
+    "noSubject": "(no subject)",
+    "linked": "Linked application",
+    "attachments_one": "{{count}} attachment",
+    "attachments_other": "{{count}} attachments",
+    "empty": "No emails here.",
+    "filter": {
+      "all": "All",
+      "sent": "Sent",
+      "received": "Replies",
+      "failed": "Failed",
+      "draft": "Drafts"
+    },
+    "status": { "sent": "Sent", "received": "Reply", "failed": "Failed", "draft": "Draft" }
+  }
+}

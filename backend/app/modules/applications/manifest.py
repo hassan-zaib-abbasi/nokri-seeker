@@ -5,6 +5,7 @@ from app.modules.applications.public import ApplicationsPort
 from app.modules.applications.repository import ApplicationsRepository, ensure_indexes
 from app.modules.applications.router import router
 from app.modules.applications.service import ApplicationsService
+from app.modules.audit.public import AuditPort
 from app.modules.documents.public import TemplatesPort
 from app.modules.jobs.public import JobsPort
 from app.modules.matching.public import MatchingPort
@@ -20,6 +21,7 @@ def register(container: Container) -> None:
             matching=c.resolve(MatchingPort),  # type: ignore[type-abstract]
             settings=c.resolve(SystemSettingsPort),  # type: ignore[type-abstract]
             templates=c.resolve(TemplatesPort),  # type: ignore[type-abstract]
+            audit=c.resolve(AuditPort),  # type: ignore[type-abstract]
         ),
     )
     container.register(ApplicationsPort, lambda c: c.resolve(ApplicationsService))  # type: ignore[type-abstract]
@@ -27,7 +29,7 @@ def register(container: Container) -> None:
 
 manifest = ModuleManifest(
     name="applications",
-    depends_on=["jobs", "matching", "system_settings", "documents", "users"],
+    depends_on=["audit", "jobs", "matching", "system_settings", "documents", "users"],
     routers=[router],
     register=register,
     ensure_indexes=ensure_indexes,

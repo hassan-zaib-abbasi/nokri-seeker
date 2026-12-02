@@ -117,9 +117,9 @@ def test_guard_flags_invented_numbers_skills_and_roles() -> None:
     assert ("unsupported_number", "exp-1") in codes
     assert ("unknown_skill", "skills") in codes
     assert ("unknown_role", "exp-9") in codes
-    assert not any(c == "unsupported_number" and w == "exp-2" for c, w in codes), (
-        "2M is in the source"
-    )
+    assert not any(
+        c == "unsupported_number" and w == "exp-2" for c, w in codes
+    ), "2M is in the source"
 
 
 async def test_ats_report_is_deterministic(client: httpx.AsyncClient, cv_user: Account) -> None:
@@ -185,9 +185,9 @@ async def test_tailor_guards_and_saves_into_documents(
         )
     ).json()
     texts = [i.get("text") for i in edited["issues"]]
-    assert "Reduced p95 latency of the payments API by 70% using FastAPI" not in texts, (
-        "fixed claims drop out"
-    )
+    assert (
+        "Reduced p95 latency of the payments API by 70% using FastAPI" not in texts
+    ), "fixed claims drop out"
     assert any(
         i["code"] == "unsupported_number" and i["text"] == "Mentored 9 engineers"
         for i in edited["issues"]

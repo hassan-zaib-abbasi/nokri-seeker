@@ -244,6 +244,19 @@ plan feature it needs and whether it changes data; handlers use only other modul
 Settings: `ASSISTANT_MAX_STEPS`, `ASSISTANT_TOOL_RESULT_MAX_CHARS`, `RATE_LIMIT_ASSISTANT`,
 `RATE_LIMIT_MCP`.
 
+## 9. Activity log (user-facing audit)
+
+`GET {API_PREFIX}/activity` returns the signed-in user's own audit entries (filters: `category`
+= `application|email|auto_apply|agent|access|settings`, `source`, dates). The **Activity** page
+shows them, plus an **Emails** tab listing every email sent, failed, drafted or received as a reply.
+
+Recorded: applications created / status changed / deleted, emails sent / failed / replies
+matched, auto-apply runs started / reviewed / jobs applied, every *write* tool call made by the
+assistant or an MCP client (read-only calls are not logged), MCP keys created / revoked, AI
+settings changes. Each entry's `changes.source` says who acted: `app` (the user), `assistant`,
+`mcp` or `auto-apply`, taken from `app.core.request_context.set_activity_source`. Modules log
+with `AuditPort.record_quietly`, so a logging failure never fails the action itself.
+
 ## Roadmap
 
 | Phase | Scope |

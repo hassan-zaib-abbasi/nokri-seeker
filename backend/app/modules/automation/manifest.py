@@ -3,6 +3,7 @@ from app.core.container import Container
 from app.core.db import MongoConnection
 from app.core.modules import ModuleManifest, ScheduledJob
 from app.modules.applications.public import ApplicationsPort
+from app.modules.audit.public import AuditPort
 from app.modules.automation.public import AutomationPort
 from app.modules.automation.repository import (
     AppliedRepository,
@@ -36,6 +37,7 @@ def register(container: Container) -> None:
             users=c.resolve(UsersPort),  # type: ignore[type-abstract]
             provider=c.resolve(RunnerProvider),  # type: ignore[type-abstract]
             settings=c.resolve(Settings),
+            audit=c.resolve(AuditPort),  # type: ignore[type-abstract]
         ),
     )
     container.register(AutomationPort, lambda c: c.resolve(AutomationService))  # type: ignore[type-abstract]
@@ -43,7 +45,7 @@ def register(container: Container) -> None:
 
 manifest = ModuleManifest(
     name="automation",
-    depends_on=["applications", "documents", "users"],
+    depends_on=["audit", "applications", "documents", "users"],
     routers=[router],
     register=register,
     ensure_indexes=ensure_indexes,

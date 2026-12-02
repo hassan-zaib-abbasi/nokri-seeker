@@ -11,6 +11,7 @@ export const paths = {
   automation: '/automation',
   assistant: '/assistant',
   mcp: '/mcp',
+  activity: '/activity',
   job: (id: string) => `/jobs/${id}`,
   jobPattern: '/jobs/:jobId',
   connections: '/connections',

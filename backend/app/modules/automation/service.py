@@ -14,12 +14,14 @@ from app.core.container import Container
 from app.core.errors import ConflictError, ValidationAppError
 from app.core.logging import get_logger
 from app.core.pagination import Page, PageParams
+from app.core.request_context import set_activity_source
 from app.modules.applications.public import (
     ApplicationsPort,
     ApplicationStatus,
     Channel,
     JobSnapshot,
 )
+from app.modules.audit.public import AuditPort, AuditRecord
 from app.modules.automation.models import (
     AutomationRule,
     AutomationRun,
@@ -117,7 +119,9 @@ class AutomationService:
         users: UsersPort,
         provider: RunnerProvider,
         settings: Settings,
+        audit: AuditPort,
     ) -> None:
+        self._audit = audit
         self._rules = rules
         self._runs = runs
         self._settings_repo = settings_repo
@@ -214,9 +218,30 @@ class AutomationService:
                 "finished_at": None,
             },
         )
+        await self._log(
+            user_id,
+            "auto_apply.run_started",
+            run.id,
+            {
+                "rules": [r.name for r in rules],
+                "dry_run": data.dry_run,
+                "trigger": trigger,
+            },
+        )
         if self._settings.AUTOMATION_RUN_INLINE:
             self._spawn(run.id)
         return _run_view(run)
+
+    async def _log(self, user_id: str, action: str, run_id: str, changes: dict[str, Any]) -> None:
+        await self._audit.record_quietly(
+            AuditRecord(
+                actor_id=user_id,
+                action=action,
+                target_type="auto_apply_run",
+                target_id=run_id,
+                changes=changes,
+            )
+        )
 
     def _spawn(self, run_id: str) -> None:
         task = asyncio.create_task(self.execute(run_id))
@@ -254,6 +279,12 @@ class AutomationService:
             await self._runs.update_item(run_id, item_id, {"decision": ItemDecision.REJECTED.value})
         for item_id in data.approve:
             await self._runs.update_item(run_id, item_id, {"decision": ItemDecision.APPROVED.value})
+        await self._log(
+            user_id,
+            "auto_apply.decided",
+            run_id,
+            {"approved": len(data.approve), "rejected": len(data.reject)},
+        )
         if data.approve:
             await self._runs.patch(run_id, {"status": RunStatus.QUEUED.value})
             await self._runs.append_log(run_id, f"{len(data.approve)} item(s) approved; applying")
@@ -291,6 +322,7 @@ class AutomationService:
         return count
 
     async def execute(self, run_id: str) -> None:
+        set_activity_source("auto-apply")
         run = await self._runs.get_any(run_id)
         if run.status is not RunStatus.QUEUED:
             return
@@ -498,6 +530,18 @@ class AutomationService:
             )
             await self._runs.bump_stat(run.id, "applied")
             await self._runs.append_log(run.id, f"Applied: {card.title} at {card.company}")
+            await self._log(
+                run.user_id,
+                "auto_apply.applied",
+                run.id,
+                {
+                    "title": card.title,
+                    "company": card.company,
+                    "rule": rule.name,
+                    "application_id": application_id,
+                    "url": card.url,
+                },
+            )
             return ItemDecision.APPLIED
         if result.outcome == "ready":
             await self._runs.update_item(

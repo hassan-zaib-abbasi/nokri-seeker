@@ -1,3 +1,5 @@
+import re
+
 from pymongo import DESCENDING
 
 from app.core.db import Database, Document
@@ -20,8 +22,12 @@ class AuditRepository(MongoRepository[AuditLogDocument]):
         query: Document = {
             field: value
             for field, value in filters.model_dump(exclude={"date_from", "date_to"}).items()
-            if value is not None
+            if value is not None and field not in ("action_prefix", "source")
         }
+        if filters.action_prefix:
+            query["action"] = {"$regex": f"^{re.escape(filters.action_prefix)}"}
+        if filters.source:
+            query["changes.source"] = filters.source
         date_range: Document = {}
         if filters.date_from:
             date_range["$gte"] = filters.date_from

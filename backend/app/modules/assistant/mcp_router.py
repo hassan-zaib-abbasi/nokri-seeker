@@ -17,6 +17,7 @@ from app.core.entitlements import entitlements_for
 from app.core.errors import AppError, AuthenticationError
 from app.core.logging import get_logger
 from app.core.rate_limit import rate_limit
+from app.core.request_context import set_activity_source
 from app.modules.assistant import tools as toolbox
 from app.modules.assistant.service import AssistantService
 
@@ -122,6 +123,7 @@ async def mcp_endpoint(request: Request, service: ServiceDep) -> Response:
         payload = await request.json()
     except ValueError:
         return JSONResponse(_error(None, -32700, "Parse error"), status_code=400)
+    set_activity_source("mcp")
     ctx = toolbox.ToolContext(
         user_id=user_id, ports=service.ports, entitlements=granted, can_write=can_write
     )

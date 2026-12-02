@@ -11,6 +11,7 @@ from app.core.config import Settings
 from app.core.entitlements import Entitlements
 from app.core.errors import AppError, AuthenticationError, ConflictError
 from app.core.logging import get_logger
+from app.core.request_context import set_activity_source
 from app.core.security.tokens import generate_opaque_token, hash_opaque_token
 from app.modules.ai.public import AIPort
 from app.modules.assistant import tools as toolbox
@@ -22,6 +23,7 @@ from app.modules.assistant.repository import (
     Thread,
     ThreadsRepository,
 )
+from app.modules.audit.public import AuditRecord
 from app.modules.users.public import UsersPort, UserStatus
 
 logger = get_logger(__name__)
@@ -200,8 +202,38 @@ class AssistantService:
         return self._prefs_view(await self._prefs.for_user(user_id))
 
     async def update_prefs(self, user_id: str, data: PrefsInput) -> PrefsView:
-        return self._prefs_view(
+        view = self._prefs_view(
             await self._prefs.upsert(user_id, {**data.model_dump(), "user_id": user_id})
+        )
+        await self._log(
+            user_id,
+            "settings.ai_updated",
+            "assistant_settings",
+            None,
+            {
+                "model_tier": data.model_tier,
+                "effort": data.effort,
+                "instructions_chars": len(data.instructions),
+            },
+        )
+        return view
+
+    async def _log(
+        self,
+        user_id: str,
+        action: str,
+        target_type: str,
+        target_id: str | None,
+        changes: dict[str, Any],
+    ) -> None:
+        await self._ports.audit.record_quietly(
+            AuditRecord(
+                actor_id=user_id,
+                action=action,
+                target_type=target_type,
+                target_id=target_id,
+                changes=changes,
+            )
         )
 
     def _system_prompt(self, prefs: AssistantPrefs | None) -> str:
@@ -234,10 +266,24 @@ class AssistantService:
                 "revoked_at": None,
             },
         )
+        await self._log(
+            user_id,
+            "access.key_created",
+            "mcp_key",
+            key.id,
+            {"name": data.name, "scope": data.scope, "prefix": key.prefix},
+        )
         return CreatedKey(key=_key_view(key), token=token)
 
     async def revoke_key(self, user_id: str, key_id: str) -> None:
-        await self._keys.update_owned(user_id, key_id, {"revoked_at": utcnow()})
+        key = await self._keys.update_owned(user_id, key_id, {"revoked_at": utcnow()})
+        await self._log(
+            user_id,
+            "access.key_revoked",
+            "mcp_key",
+            key_id,
+            {"name": key.name, "prefix": key.prefix},
+        )
 
     async def authenticate(self, token: str) -> tuple[str, bool]:
         """Return (user_id, can_write) for a valid, unrevoked key of an active user."""
@@ -306,6 +352,7 @@ class AssistantService:
 
     async def run(self, user_id: str, thread_id: str) -> None:
         """The agent loop: one model turn, run the tools it asked for, repeat until it is done."""
+        set_activity_source("assistant")
         try:
             ctx = await self.context(user_id, can_write=True)
             tools = [t.definition() for t in toolbox.available(ctx.entitlements, True)]

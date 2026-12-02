@@ -4,7 +4,7 @@ from app.core.modules import ModuleManifest
 from app.modules.audit.permissions import PERMISSIONS
 from app.modules.audit.public import AuditPort
 from app.modules.audit.repository import AuditRepository, ensure_indexes
-from app.modules.audit.router import admin_router
+from app.modules.audit.router import admin_router, router
 from app.modules.audit.service import AuditService
 
 
@@ -18,6 +18,7 @@ def register(container: Container) -> None:
 manifest = ModuleManifest(
     name="audit",
     required=True,
+    routers=[router],
     admin_routers=[admin_router],
     permissions=PERMISSIONS,
     register=register,

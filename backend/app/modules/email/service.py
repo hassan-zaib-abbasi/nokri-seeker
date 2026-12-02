@@ -15,6 +15,7 @@ from app.core.errors import ConflictError, NotFoundError, ValidationAppError
 from app.core.repository import to_object_id
 from app.modules.ai.public import AIPort
 from app.modules.applications.public import ApplicationsPort
+from app.modules.audit.public import AuditPort, AuditRecord
 from app.modules.candidate.public import CandidatePort
 from app.modules.cv.public import check_edited_text
 from app.modules.documents.public import DocumentsPort
@@ -64,7 +65,9 @@ class EmailService:
         candidate: CandidatePort,
         ai: AIPort,
         system: SystemSettingsPort,
+        audit: AuditPort,
     ) -> None:
+        self._audit = audit
         self._accounts = db[ACCOUNTS]
         self._messages = db[MESSAGES]
         self._settings = settings
@@ -488,6 +491,7 @@ class EmailService:
                 },
                 return_document=ReturnDocument.AFTER,
             )
+            await self._log(user_id, "email.failed", failed, {"error": str(exc)})
             return _message_view(failed)
         now = utcnow()
         sent = await self._messages.find_one_and_update(
@@ -513,7 +517,29 @@ class EmailService:
             await self._applications.attach(
                 user_id, doc["application_id"], "email_ids", str(doc["_id"]), EVENTS[kind]
             )
+        await self._log(user_id, "email.sent", sent, {"kind": doc["kind"]})
         return _message_view(sent)
+
+    async def _log(
+        self, user_id: str, action: str, doc: Document | None, extra: dict[str, Any]
+    ) -> None:
+        if doc is None:
+            return
+        await self._audit.record_quietly(
+            AuditRecord(
+                actor_id=user_id,
+                action=action,
+                target_type="email",
+                target_id=str(doc["_id"]),
+                changes={
+                    "to": [r["email"] for r in doc["to"]],
+                    "from": doc.get("from_address"),
+                    "subject": doc["subject"],
+                    "application_id": doc.get("application_id"),
+                    **extra,
+                },
+            )
+        )
 
     async def _attachments(self, user_id: str, ids: list[str]) -> list[Attachment]:
         files = [await self._documents.get_file(user_id, i) for i in ids]
@@ -595,7 +621,7 @@ class EmailService:
             if original is None:
                 continue
             at = item.header.date or utcnow()
-            await self._messages.insert_one(
+            inserted = await self._messages.insert_one(
                 {
                     "user_id": user_id,
                     "application_id": original["application_id"],
@@ -621,6 +647,18 @@ class EmailService:
                 }
             )
             await self._applications.mark_reply(user_id, original["application_id"], at)
+            await self._log(
+                user_id,
+                "email.reply_received",
+                {
+                    "_id": inserted.inserted_id,
+                    "to": [],
+                    "from_address": item.header.from_address,
+                    "subject": item.header.subject,
+                    "application_id": original["application_id"],
+                },
+                {"in_reply_to_email": str(original["_id"])},
+            )
             if original["application_id"] not in touched:
                 touched.append(original["application_id"])
         return ReplyCheckResult(checked=len(sent), new_replies=len(found), applications=touched)
