@@ -9,9 +9,12 @@ from __future__ import annotations
 
 import asyncio
 import re
+import sys
+import threading
+from collections.abc import Coroutine
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Literal, Protocol
+from typing import Any, Literal, Protocol, TypeVar
 from urllib.parse import quote_plus
 
 from pydantic import BaseModel
@@ -22,6 +25,7 @@ from app.modules.automation.public import RelocationAnswer, ScreenerAnswers
 logger = get_logger(__name__)
 
 ApplyOutcome = Literal["applied", "ready", "needs_input", "skipped", "error"]
+T = TypeVar("T")
 
 
 class JobCard(BaseModel):
@@ -33,6 +37,10 @@ class JobCard(BaseModel):
     salary: str | None = None
     easy_apply: bool = False
     snippet: str = ""
+
+
+class BoardAccessError(RuntimeError):
+    """The job board blocked the session (login wall or bot check); a person must act."""
 
 
 @dataclass
@@ -176,8 +184,7 @@ class IndeedRunner:
             )
             await self._page.goto(url, wait_until="domcontentloaded")
             await asyncio.sleep(3)
-            if "secure.indeed.com" in self._page.url or "/login" in self._page.url:
-                raise RuntimeError("Indeed asks for a login in the connected browser")
+            await self._check_access()
             raw = await self._page.evaluate(CARDS_JS)
             for entry in raw:
                 jk = entry.get("jk") or ""
@@ -202,6 +209,7 @@ class IndeedRunner:
         page = self._page
         await page.goto(card.url, wait_until="domcontentloaded")
         await asyncio.sleep(2)
+        await self._check_access()
         clicked = await page.evaluate("""() => {
                 const b = [...document.querySelectorAll('button, a')].find(e => e.offsetParent
                     && /Apply with Indeed|Apply now/i.test(e.innerText) && !/company site/i.test(e.innerText));
@@ -238,6 +246,34 @@ class IndeedRunner:
                 await self._continue()
             await asyncio.sleep(4)
         return ApplyResult("error", f"Apply flow did not finish (stuck at {page.url[:80]})")
+
+    async def _check_access(self) -> None:
+        """Stop the run when Indeed shows a bot check or a login wall.
+
+        The runner never tries to get past these: the user completes them by hand in the
+        connected Chrome window and starts the run again.
+        """
+        url = self._page.url
+        if "secure.indeed.com" in url or "/login" in url or "/auth" in url:
+            raise BoardAccessError(
+                "Indeed is asking you to sign in. Sign in to Indeed in the connected Chrome "
+                "window, then run again."
+            )
+        title = (await self._page.title()) or ""
+        text = await self._page.evaluate(
+            "() => (document.body ? document.body.innerText.slice(0, 1500) : '')"
+        )
+        if (
+            "just a moment" in title.lower()
+            or "Additional Verification Required" in text
+            or "Verify you are human" in text
+            or "cf-chl" in url
+        ):
+            raise BoardAccessError(
+                "Indeed is showing a verification check (Cloudflare). Open Indeed in the "
+                "connected Chrome window, complete the check yourself, wait a while before "
+                "running again, and keep daily volume low."
+            )
 
     async def _resume_step(self, cv_path: Path | None) -> None:
         page = self._page
@@ -429,11 +465,73 @@ def _choose_option(
     return yes  # authorised to work, available, etc.
 
 
+class _LoopThread:
+    """A private event loop on its own thread.
+
+    Playwright starts its driver as a subprocess. On Windows the server's loop is often a
+    SelectorEventLoop (uvicorn --reload), which cannot create subprocesses, so the browser
+    work runs on a Proactor loop of its own and the server just awaits the results.
+    """
+
+    def __init__(self) -> None:
+        if sys.platform == "win32":
+            self.loop: asyncio.AbstractEventLoop = asyncio.ProactorEventLoop()
+        else:
+            self.loop = asyncio.new_event_loop()
+        self._thread = threading.Thread(
+            target=self.loop.run_forever, name="automation-browser", daemon=True
+        )
+        self._thread.start()
+
+    async def run(self, coro: Coroutine[Any, Any, T]) -> T:
+        return await asyncio.wrap_future(asyncio.run_coroutine_threadsafe(coro, self.loop))
+
+    def stop(self) -> None:
+        self.loop.call_soon_threadsafe(self.loop.stop)
+        self._thread.join(timeout=10)
+        if not self.loop.is_running():
+            self.loop.close()
+
+
+class ThreadedRunner:
+    """Runs every IndeedRunner call on the browser thread."""
+
+    def __init__(self, inner: IndeedRunner, thread: _LoopThread) -> None:
+        self._inner = inner
+        self._thread = thread
+
+    async def search(
+        self, keywords: str, location: str, radius_km: int, pages: int
+    ) -> list[JobCard]:
+        return await self._thread.run(self._inner.search(keywords, location, radius_km, pages))
+
+    async def apply(
+        self,
+        card: JobCard,
+        cv_path: Path | None,
+        answers: ScreenerAnswers,
+        contact: Contact,
+        submit: bool,
+    ) -> ApplyResult:
+        return await self._thread.run(self._inner.apply(card, cv_path, answers, contact, submit))
+
+    async def close(self) -> None:
+        try:
+            await self._thread.run(self._inner.close())
+        finally:
+            self._thread.stop()
+
+
 class PlaywrightRunnerProvider:
     def __init__(self, step_timeout: float) -> None:
         self._timeout = step_timeout
 
     async def open(self, cdp_url: str) -> BrowserRunner:
+        thread = _LoopThread()
         runner = IndeedRunner(cdp_url, self._timeout)
-        await runner.connect()
-        return runner
+        try:
+            await thread.run(runner.connect())
+        except BaseException:
+            thread.stop()
+            raise
+        return ThreadedRunner(runner, thread)

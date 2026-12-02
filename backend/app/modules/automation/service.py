@@ -41,7 +41,13 @@ from app.modules.automation.repository import (
     RunsRepository,
     SettingsRepository,
 )
-from app.modules.automation.runner import BrowserRunner, Contact, JobCard, RunnerProvider
+from app.modules.automation.runner import (
+    BoardAccessError,
+    BrowserRunner,
+    Contact,
+    JobCard,
+    RunnerProvider,
+)
 from app.modules.documents.public import DocumentsPort
 from app.modules.users.public import UsersPort
 
@@ -296,15 +302,16 @@ class AutomationService:
             )
             raise
         except Exception as exc:  # the run must always end in a terminal state
-            logger.exception("automation_run_failed", run_id=run_id)
-            await self._runs.append_log(run_id, f"Run failed: {type(exc).__name__}: {exc}")
+            if isinstance(exc, BoardAccessError):
+                logger.warning("automation_board_blocked", run_id=run_id, reason=str(exc))
+                message = str(exc)
+            else:
+                logger.exception("automation_run_failed", run_id=run_id)
+                message = f"{type(exc).__name__}: {exc}"
+            await self._runs.append_log(run_id, f"Run stopped: {message}")
             await self._runs.patch(
                 run_id,
-                {
-                    "status": RunStatus.FAILED.value,
-                    "error": f"{type(exc).__name__}: {exc}",
-                    "finished_at": utcnow(),
-                },
+                {"status": RunStatus.FAILED.value, "error": message, "finished_at": utcnow()},
             )
         finally:
             if runner is not None:
@@ -449,6 +456,8 @@ class AutomationService:
             result = await runner.apply(
                 card, cv_path, rule.answers, contact, submit=not run.dry_run
             )
+        except BoardAccessError:
+            raise  # the board blocked the session: stop the whole run, a person must act
         except Exception as exc:
             logger.exception("automation_apply_failed", run_id=run.id, job=card.external_id)
             await self._runs.update_item(

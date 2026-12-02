@@ -6,7 +6,7 @@ import pytest
 from fastapi import FastAPI
 
 from app.modules.automation.public import ScreenerAnswers
-from app.modules.automation.runner import ApplyResult, Contact, JobCard
+from app.modules.automation.runner import ApplyResult, BoardAccessError, Contact, JobCard
 from app.modules.automation.service import AutomationService
 from tests.conftest import Account, bearer, login
 
@@ -244,6 +244,22 @@ async def test_needs_input_is_reported_not_submitted(
     needs = [i for i in run["items"] if i["decision"] == "needs_input"]
     assert len(needs) == 2 and needs[0]["questions"] == ["What is your CNIC?"]
     assert (await client.get("/applications", headers=bearer(token))).json()["total"] == 0
+
+
+async def test_board_block_stops_run_with_clear_message(
+    client: httpx.AsyncClient, user_account: Account, fake_runner: FakeRunner
+) -> None:
+    async def blocked(*_: object, **__: object) -> list[JobCard]:
+        raise BoardAccessError("Indeed is showing a verification check (Cloudflare).")
+
+    fake_runner.search = blocked  # type: ignore[method-assign]
+    token = await login(client, user_account)
+    await client.post("/automation/rules", json=RULE, headers=bearer(token))
+    started = await client.post("/automation/runs", json={}, headers=bearer(token))
+    run = await _wait_for_run(client, token, started.json()["id"])
+    assert run["status"] == "failed"
+    assert run["error"].startswith("Indeed is showing a verification check")
+    assert fake_runner.closed
 
 
 async def test_only_one_active_run_and_cancel(
