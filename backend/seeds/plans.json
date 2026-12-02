@@ -32,7 +32,8 @@
       "ai",
       "applications",
       "cv_studio",
-      "email"
+      "email",
+      "automation"
     ],
     "daily_tokens": 150000,
     "monthly_tokens": 1500000,
@@ -58,7 +59,8 @@
       "applications",
       "cv_studio",
       "email",
-      "connections"
+      "connections",
+      "automation"
     ],
     "daily_tokens": 500000,
     "monthly_tokens": 6000000,

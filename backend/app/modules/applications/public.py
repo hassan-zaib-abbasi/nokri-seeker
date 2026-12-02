@@ -95,6 +95,17 @@ class ReminderInput(BaseModel):
 class ApplicationsPort(Protocol):
     async def get(self, user_id: str, application_id: str) -> ApplicationView: ...
 
+    async def create_from_snapshot(
+        self,
+        user_id: str,
+        job: JobSnapshot,
+        platform: str,
+        channel: Channel,
+        status: ApplicationStatus,
+        note: str | None,
+        cv_document_id: str | None,
+    ) -> ApplicationView: ...
+
     async def attach(
         self, user_id: str, application_id: str, field: str, value: str, event: str
     ) -> ApplicationView: ...

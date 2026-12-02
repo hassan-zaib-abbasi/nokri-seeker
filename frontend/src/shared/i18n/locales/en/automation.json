@@ -1,0 +1,107 @@
+{
+  "title": "Auto-apply",
+  "subtitle": "Rules that search Indeed in your own browser, apply with the CV you pick per keyword, and log every application here and in your tracker.",
+  "tabs": { "rules": "Rules", "runs": "Runs", "settings": "Browser & limits" },
+  "legalNote": "Runs use the Chrome you are logged in to. Job boards' terms restrict automation; keep daily limits modest and review what is sent.",
+  "rules": {
+    "new": "New rule",
+    "edit": "Edit rule",
+    "empty": "No rules yet. A rule is a set of keywords plus the CV to send for them.",
+    "fields": {
+      "name": "Rule name",
+      "enabled": "Enabled",
+      "priority": "Priority (lower runs first)",
+      "keywords": "Search keywords",
+      "keywordsHint": "One search per keyword, e.g. php developer, laravel developer",
+      "skipKeywords": "Skip jobs containing",
+      "skipHint": "e.g. intern, senior .net, react native",
+      "location": "Location",
+      "radius": "Radius (km)",
+      "cv": "CV to send",
+      "cvNone": "Profile resume on Indeed",
+      "salaryFloor": "Minimum monthly salary (PKR, when shown)",
+      "maxPerDay": "Max applications per run for this rule",
+      "mode": "Mode",
+      "approveFirst": "Collect, I approve",
+      "autoSubmit": "Submit automatically",
+      "answers": "Screener answers",
+      "answersHint": "Used when an employer asks. Anything unrecognised is left for you, never guessed.",
+      "years": "Years of experience",
+      "currentSalary": "Current salary",
+      "expectedSalary": "Expected salary",
+      "notice": "Notice period / how soon you can join",
+      "phone": "Phone",
+      "nightShift": "Night or evening shifts are fine",
+      "onsite": "On-site / office work is fine",
+      "relocation": "Relocation",
+      "relocationOptions": {
+        "based_here": "Already based in the job's city",
+        "open": "Open to relocating",
+        "not_open": "Not open to relocating"
+      },
+      "coverLetter": "Default cover letter"
+    },
+    "columns": {
+      "name": "Rule",
+      "keywords": "Keywords",
+      "location": "Location",
+      "cv": "CV",
+      "mode": "Mode",
+      "perDay": "Per run"
+    },
+    "save": "Save rule",
+    "delete": "Delete",
+    "confirmDelete": "Delete this rule?",
+    "saved": "Rule saved",
+    "deleted": "Rule deleted"
+  },
+  "runs": {
+    "start": "Run now",
+    "dryRun": "Dry run (stop before submitting)",
+    "empty": "No runs yet. Add a rule, check the browser connection, then press Run now.",
+    "status": {
+      "queued": "Queued",
+      "running": "Running",
+      "awaiting_approval": "Waiting for approval",
+      "completed": "Completed",
+      "failed": "Failed",
+      "cancelled": "Cancelled"
+    },
+    "decision": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "applied": "Applied",
+      "skipped": "Skipped",
+      "rejected": "Rejected",
+      "needs_input": "Needs your input",
+      "error": "Error"
+    },
+    "stats": "{{applied}} applied · {{skipped}} skipped · {{pending}} pending · {{errors}} errors",
+    "columns": {
+      "started": "Started",
+      "status": "Status",
+      "trigger": "Trigger",
+      "results": "Results"
+    },
+    "detail": "Run details",
+    "items": "Jobs found",
+    "log": "Log",
+    "approveSelected": "Apply to selected",
+    "rejectSelected": "Reject selected",
+    "cancel": "Cancel run",
+    "questions": "Employer asked:",
+    "openJob": "Open job",
+    "started": "Run started",
+    "decided": "Decisions saved"
+  },
+  "settings": {
+    "title": "Browser connection",
+    "help": "Start Chrome with remote debugging, log in to Indeed in that window, then run. Nothing is stored except this address.",
+    "command": "Windows: \"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\" --remote-debugging-port=9222 --user-data-dir=%USERPROFILE%\\auto-apply-chrome",
+    "cdpUrl": "Chrome DevTools URL",
+    "dailyCap": "Daily cap across all rules",
+    "appliedToday": "Applied today: {{count}}",
+    "save": "Save settings",
+    "saved": "Settings saved"
+  }
+}

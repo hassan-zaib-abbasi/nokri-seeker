@@ -8,6 +8,7 @@ export const paths = {
   profile: '/profile',
   jobs: '/jobs',
   applications: '/applications',
+  automation: '/automation',
   job: (id: string) => `/jobs/${id}`,
   jobPattern: '/jobs/:jobId',
   connections: '/connections',

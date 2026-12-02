@@ -144,6 +144,29 @@ class ApplicationsService:
             await self._schedule_follow_up(user_id, str(doc["_id"]), snapshot, now)
         return _view(doc)
 
+    async def create_from_snapshot(
+        self,
+        user_id: str,
+        job: JobSnapshot,
+        platform: str,
+        channel: Channel,
+        status: ApplicationStatus,
+        note: str | None,
+        cv_document_id: str | None,
+    ) -> ApplicationView:
+        """Entry point for other modules (automation) that applied outside the job catalogue."""
+        view = await self.create(
+            user_id,
+            CreateApplication(
+                job=job, platform=platform, channel=channel, status=status, note=note
+            ),
+        )
+        if cv_document_id:
+            view = await self.attach(
+                user_id, view.id, "cv_document_id", cv_document_id, "cv_attached"
+            )
+        return view
+
     async def _schedule_follow_up(
         self, user_id: str, application_id: str, job: JobSnapshot, applied_at: datetime
     ) -> None:

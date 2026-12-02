@@ -190,6 +190,17 @@ class Settings(BaseSettings):
     ALERTS_BATCH_SIZE: int = Field(gt=0)
     ALERTS_SEEN_MAX: int = Field(gt=0)
 
+    AUTOMATION_ENABLED: bool
+    AUTOMATION_RUN_INLINE: bool
+    AUTOMATION_DEFAULT_CDP_URL: str
+    AUTOMATION_STEP_TIMEOUT_SECONDS: float = Field(gt=0)
+    AUTOMATION_SEARCH_PAGES: int = Field(ge=1, le=10)
+    AUTOMATION_MAX_PER_RUN: int = Field(ge=1)
+    AUTOMATION_MAX_RUNS_PER_TICK: int = Field(ge=1)
+    AUTOMATION_QUEUE_INTERVAL_MINUTES: int = Field(gt=0)
+    AUTOMATION_RETENTION_INTERVAL_MINUTES: int = Field(gt=0)
+    AUTOMATION_RUN_RETENTION_DAYS: int = Field(gt=0)
+
     FIRST_ADMIN_EMAIL: str | None = None
     FIRST_ADMIN_PASSWORD: SecretStr | None = None
     FIRST_ADMIN_FULL_NAME: str | None = None

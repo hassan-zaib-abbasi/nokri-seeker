@@ -23,5 +23,10 @@
     "key": "email",
     "name": "Recruiter email",
     "description": "Send applications and follow-ups from your own mailbox and check replies."
+  },
+  {
+    "key": "automation",
+    "name": "Auto-apply",
+    "description": "Rules that search Indeed in your own browser, apply with the CV you choose per keyword, and log every application."
   }
 ]

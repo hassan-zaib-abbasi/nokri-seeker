@@ -195,6 +195,33 @@ Add `shared/i18n/locales/<lang>/*.json` and list the language in `VITE_SUPPORTED
 
 ---
 
+## 7. Auto-apply (the `automation` module)
+
+Per-user rules search Indeed and apply inside the user's **own** browser, so no board password is
+ever stored. A rule = keywords + location + the CV to send + screener answers + a mode:
+
+- `approve_first` (default): the run collects matching jobs and waits; the user ticks the ones to
+  apply to and the runner applies only to those.
+- `auto_submit`: the runner applies as it goes, within `max_per_day` per rule and the user's daily cap.
+
+Every applied job becomes an Application (platform `indeed`, CV attached, note with the rule name)
+and a row in `automation_applied`, which also makes re-runs skip jobs already applied to. Unknown
+screener questions are never guessed: the item is marked `needs_input` with the questions listed.
+
+Setup for a user:
+
+1. Start Chrome with remote debugging and log in to Indeed there:
+   `chrome.exe --remote-debugging-port=9222 --user-data-dir=%USERPROFILE%\auto-apply-chrome`
+2. Auto-apply → Browser & limits: confirm the DevTools URL (`http://127.0.0.1:9222`) and a daily cap.
+3. Add rules (e.g. "php developer" → PHP CV, "mern stack" → full-stack CV) and press **Run now**.
+
+Settings: `AUTOMATION_*` in `.env` (`AUTOMATION_RUN_INLINE=true` executes runs in the API process;
+`false` leaves them queued for the worker's `automation.process_queue` job). The runner is
+`app/modules/automation/runner.py` (Playwright over CDP); tests inject a fake runner.
+
+Job boards' terms restrict automation. Keep caps modest, prefer `approve_first`, and tell users
+their board account is theirs to risk.
+
 ## Roadmap
 
 | Phase | Scope |
