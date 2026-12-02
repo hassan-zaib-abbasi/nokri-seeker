@@ -156,6 +156,15 @@ export const useAddNote = () => {
   });
 };
 
+export const useSetApplicationCv = () => {
+  const invalidate = useInvalidate();
+  return useMutation({
+    mutationFn: async ({ id, cvDocumentId }: { id: string; cvDocumentId: string }) =>
+      (await http.patch<Application>(`/applications/${id}`, { cv_document_id: cvDocumentId })).data,
+    onSuccess: invalidate,
+  });
+};
+
 export const useDeleteApplication = () => {
   const invalidate = useInvalidate();
   return useMutation({

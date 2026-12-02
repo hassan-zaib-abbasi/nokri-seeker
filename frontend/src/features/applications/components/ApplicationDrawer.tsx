@@ -33,9 +33,11 @@ import {
   useApplication,
   useDeleteApplication,
   useReminders,
+  useSetApplicationCv,
   useSetStatus,
   useUpdateReminder,
 } from '../api';
+import { useCvOptions } from './useCvNames';
 
 interface ApplicationDrawerProps {
   applicationId: string | null;
@@ -51,6 +53,8 @@ export const ApplicationDrawer = ({ applicationId, onClose }: ApplicationDrawerP
   const addReminder = useAddReminder();
   const updateReminder = useUpdateReminder();
   const remove = useDeleteApplication();
+  const setCv = useSetApplicationCv();
+  const cvs = useCvOptions();
   const studio = useFeature('cv_studio');
   const email = useFeature('email');
   const [note, setNote] = useState('');
@@ -106,15 +110,34 @@ export const ApplicationDrawer = ({ applicationId, onClose }: ApplicationDrawerP
           </div>
           <Group>
             {studio && <CVActions applicationId={data.id} jobId={data.job_id} size="xs" />}
-            {data.cv_document_id && (
-              <Anchor component={Link} to={paths.document(data.cv_document_id)} size="sm">
-                {t('drawer.cv')}
-              </Anchor>
-            )}
             {data.cover_letter_document_id && (
               <Anchor component={Link} to={paths.document(data.cover_letter_document_id)} size="sm">
                 {t('drawer.coverLetter')}
               </Anchor>
+            )}
+          </Group>
+          <Group align="flex-end" wrap="nowrap">
+            <Select
+              style={{ flex: 1 }}
+              label={t('drawer.cvUsed')}
+              placeholder={t('drawer.cvUnknown')}
+              data={cvs.options}
+              value={data.cv_document_id}
+              searchable
+              allowDeselect={false}
+              nothingFoundMessage={t('drawer.noCvs')}
+              onChange={(value) =>
+                value &&
+                setCv.mutate(
+                  { id: data.id, cvDocumentId: value },
+                  { onSuccess: () => notifySuccess(t('drawer.cvSaved')) },
+                )
+              }
+            />
+            {data.cv_document_id && (
+              <Button component={Link} to={paths.document(data.cv_document_id)} variant="default">
+                {t('drawer.openCv')}
+              </Button>
             )}
           </Group>
           <Select

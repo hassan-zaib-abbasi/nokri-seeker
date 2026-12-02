@@ -44,7 +44,8 @@
     "status": "Status",
     "match": "Match",
     "applied": "Applied",
-    "updated": "Updated"
+    "updated": "Updated",
+    "cv": "CV"
   },
   "drawer": {
     "title": "Application",
@@ -63,7 +64,12 @@
     "notePlaceholder": "Add a note",
     "timeline": "Timeline",
     "deleteTitle": "Delete application?",
-    "deleteBody": "\"{{title}}\" and its reminders will be removed."
+    "deleteBody": "\"{{title}}\" and its reminders will be removed.",
+    "cvUsed": "CV used",
+    "cvUnknown": "Not recorded: pick the CV you sent",
+    "noCvs": "No CVs in Documents yet",
+    "cvSaved": "CV recorded",
+    "openCv": "Open CV"
   },
   "new": {
     "button": "Add application",

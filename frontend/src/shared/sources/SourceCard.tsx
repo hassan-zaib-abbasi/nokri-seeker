@@ -134,7 +134,10 @@ export const SourceCard = ({
                 value={
                   asText(values[field.key]).startsWith('••••') ? '' : asText(values[field.key])
                 }
-                onChange={(e) => setValues((v) => ({ ...v, [field.key]: e.currentTarget.value }))}
+                onChange={(e) => {
+                  const value = e.currentTarget.value;
+                  setValues((v) => ({ ...v, [field.key]: value }));
+                }}
               />
             );
           }
@@ -162,7 +165,10 @@ export const SourceCard = ({
             <TextInput
               {...common}
               value={asText(values[field.key])}
-              onChange={(e) => setValues((v) => ({ ...v, [field.key]: e.currentTarget.value }))}
+              onChange={(e) => {
+                const value = e.currentTarget.value;
+                setValues((v) => ({ ...v, [field.key]: value }));
+              }}
             />
           );
         })}

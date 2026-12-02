@@ -6,6 +6,7 @@ import { notifyError } from '@/shared/ui/notify';
 import { useErrorMessage } from '@/shared/ui/useErrorMessage';
 import { STATUSES, useSetStatus, type Application, type ApplicationStatus } from '../api';
 import { ApplicationCard, DRAG_TYPE } from './ApplicationCard';
+import { useCvOptions } from './useCvNames';
 
 interface KanbanBoardProps {
   board: Record<ApplicationStatus, Application[]>;
@@ -14,6 +15,7 @@ interface KanbanBoardProps {
 
 export const KanbanBoard = ({ board, onOpen }: KanbanBoardProps) => {
   const { t } = useTranslation('applications');
+  const cvs = useCvOptions();
   const errorMessage = useErrorMessage();
   const setStatus = useSetStatus();
   const [over, setOver] = useState<ApplicationStatus | null>(null);
@@ -57,7 +59,16 @@ export const KanbanBoard = ({ board, onOpen }: KanbanBoardProps) => {
           <ScrollArea.Autosize mah="65vh">
             <Stack gap="xs">
               {board[status].map((application) => (
-                <ApplicationCard key={application.id} application={application} onOpen={onOpen} />
+                <ApplicationCard
+                  key={application.id}
+                  application={application}
+                  onOpen={onOpen}
+                  cvName={
+                    application.cv_document_id
+                      ? cvs.names.get(application.cv_document_id)
+                      : undefined
+                  }
+                />
               ))}
               {board[status].length === 0 && (
                 <Text size="xs" c="dimmed" ta="center" py="md">

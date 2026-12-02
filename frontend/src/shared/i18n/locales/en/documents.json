@@ -9,7 +9,11 @@
     "report": "Report",
     "other": "Other"
   },
-  "sources": { "upload": "uploaded", "generated": "generated", "converted": "converted" },
+  "sources": {
+    "upload": "uploaded",
+    "generated": "generated",
+    "converted": "converted"
+  },
   "fields": {
     "name": "Name",
     "kind": "Type",
@@ -29,8 +33,14 @@
     "title": "No documents yet",
     "body": "Upload your CV to get started. PDF and DOCX are supported."
   },
-  "tabs": { "preview": "Preview", "content": "Extracted content", "versions": "Versions" },
-  "content": { "ocr": "Text recognised with OCR" },
+  "tabs": {
+    "preview": "Preview",
+    "content": "Extracted content",
+    "versions": "Versions"
+  },
+  "content": {
+    "ocr": "Text recognised with OCR"
+  },
   "viewer": {
     "pages_one": "{{count}} page",
     "pages_other": "{{count}} pages",
@@ -39,8 +49,12 @@
     "loadFailed": "This file could not be displayed. You can still download it.",
     "unsupported": "Preview is not available for this file type."
   },
-  "rename": { "title": "Rename document" },
-  "convert": { "done": "Converted to {{format}}." },
+  "rename": {
+    "title": "Rename document"
+  },
+  "convert": {
+    "done": "Converted to {{format}}."
+  },
   "delete": {
     "title": "Delete this version?",
     "body": "This version of {{name}} will be deleted permanently.",
@@ -59,6 +73,7 @@
     "delete": "Delete",
     "save": "Save",
     "cancel": "Cancel",
-    "more": "More actions"
+    "more": "More actions",
+    "atsCheck": "Run ATS check"
   }
 }

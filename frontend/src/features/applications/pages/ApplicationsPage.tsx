@@ -26,6 +26,7 @@ import { STATUSES, useApplicationList, useBoard, type ApplicationStatus } from '
 import { ApplicationDrawer } from '../components/ApplicationDrawer';
 import { KanbanBoard } from '../components/KanbanBoard';
 import { NewApplicationModal } from '../components/NewApplicationModal';
+import { useCvOptions } from '../components/useCvNames';
 
 const ApplicationsPage = () => {
   const { t } = useTranslation('applications');
@@ -38,6 +39,7 @@ const ApplicationsPage = () => {
   const [openId, setOpenId] = useState<string | null>(null);
   const [newOpened, newModal] = useDisclosure();
   const board = useBoard(debounced);
+  const cvs = useCvOptions();
   const list = useApplicationList(debounced, statuses, page);
   const totalPages = list.data ? Math.ceil(list.data.total / list.data.page_size) : 0;
 
@@ -118,6 +120,7 @@ const ApplicationsPage = () => {
                 <Table.Tr>
                   <Table.Th>{t('table.job')}</Table.Th>
                   <Table.Th>{t('table.platform')}</Table.Th>
+                  <Table.Th>{t('table.cv')}</Table.Th>
                   <Table.Th>{t('table.status')}</Table.Th>
                   <Table.Th>{t('table.match')}</Table.Th>
                   <Table.Th>{t('table.applied')}</Table.Th>
@@ -140,6 +143,11 @@ const ApplicationsPage = () => {
                       </Text>
                     </Table.Td>
                     <Table.Td tt="capitalize">{a.platform}</Table.Td>
+                    <Table.Td>
+                      <Text size="xs" lineClamp={1}>
+                        {(a.cv_document_id && cvs.names.get(a.cv_document_id)) ?? '—'}
+                      </Text>
+                    </Table.Td>
                     <Table.Td>
                       <Badge variant="light">{t(`statuses.${a.status}`)}</Badge>
                     </Table.Td>

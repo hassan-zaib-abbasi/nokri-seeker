@@ -10,28 +10,41 @@ import { AtsReportView } from './AtsReportView';
 import { JobTargetPicker } from './JobTargetPicker';
 import { hasTarget, type TargetMode } from './target';
 
-export const AtsPanel = ({ initial }: { initial: JobTarget }) => {
+interface AtsPanelProps {
+  initial: JobTarget;
+  /** Preselect an uploaded CV from Documents. */
+  documentId?: string | null;
+}
+
+export const AtsPanel = ({ initial, documentId }: AtsPanelProps) => {
   const { t } = useTranslation('cv');
-  const [source, setSource] = useState('profile');
+  const [source, setSource] = useState(documentId ? `doc:${documentId}` : 'profile');
   const [mode, setMode] = useState<TargetMode>(initial.application_id ? 'application' : 'none');
   const [target, setTarget] = useState<JobTarget>(initial);
-  const documents = useDocuments({ kind: 'cv', page_size: 50 });
+  const documents = useDocuments({ kind: 'cv', page_size: 100 });
   const drafts = useDrafts('cv');
   const ats = useAts();
   const suggestions = useAtsSuggestions();
   const ai = useFeature('ai');
 
+  const uploaded = documents.data?.items ?? [];
   const sources = [
-    { value: 'profile', label: t('ats.fromProfile') },
-    ...(documents.data?.items ?? []).map((d) => ({
-      value: `doc:${d.id}`,
-      label: `${d.name} (.${d.extension})`,
-    })),
-    ...(drafts.data ?? []).map((d) => ({
-      value: `draft:${d.id}`,
-      label: t('ats.draftLabel', { title: d.job?.title ?? '' }),
-    })),
-  ];
+    { group: t('ats.groupProfile'), items: [{ value: 'profile', label: t('ats.fromProfile') }] },
+    {
+      group: t('ats.groupUploaded'),
+      items: uploaded.map((d) => ({
+        value: `doc:${d.id}`,
+        label: `${d.name} (.${d.extension})`,
+      })),
+    },
+    {
+      group: t('ats.groupDrafts'),
+      items: (drafts.data ?? []).map((d) => ({
+        value: `draft:${d.id}`,
+        label: t('ats.draftLabel', { title: d.job?.title ?? '' }),
+      })),
+    },
+  ].filter((g) => g.items.length > 0);
 
   const request = (): ATSRequest => {
     const fallback: ATSRequest = initial.job_id ? { job_id: initial.job_id } : {};
@@ -54,6 +67,8 @@ export const AtsPanel = ({ initial }: { initial: JobTarget }) => {
             value={source}
             onChange={(v) => v && setSource(v)}
             allowDeselect={false}
+            searchable
+            description={uploaded.length === 0 ? t('ats.noUploads') : undefined}
           />
           <JobTargetPicker
             optional

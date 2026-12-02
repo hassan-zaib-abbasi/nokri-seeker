@@ -142,13 +142,14 @@ export const RunDrawer = ({ runId, onClose }: Props) => {
                         {item.decision === 'pending' && (
                           <Checkbox
                             checked={selected.includes(item.id)}
-                            onChange={(e) =>
+                            onChange={(e) => {
+                              const checked = e.currentTarget.checked;
                               setSelected((current) =>
-                                e.currentTarget.checked
+                                checked
                                   ? [...current, item.id]
                                   : current.filter((id) => id !== item.id),
-                              )
-                            }
+                              );
+                            }}
                           />
                         )}
                       </Table.Td>

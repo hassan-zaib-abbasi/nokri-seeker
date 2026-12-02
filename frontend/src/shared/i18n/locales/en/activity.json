@@ -1,8 +1,14 @@
 {
   "title": "Activity",
   "subtitle": "Everything done on your account: by you, by the assistant, through MCP and by auto-apply. Plus every email sent and received.",
-  "tabs": { "log": "Activity log", "emails": "Emails" },
-  "filters": { "allCategories": "All activity", "allSources": "All sources" },
+  "tabs": {
+    "log": "Activity log",
+    "emails": "Emails"
+  },
+  "filters": {
+    "allCategories": "All activity",
+    "allSources": "All sources"
+  },
   "total_one": "{{count}} entry",
   "total_other": "{{count}} entries",
   "empty": "No activity yet.",
@@ -24,7 +30,8 @@
     "application": {
       "created": "Added application: {{title}} at {{company}}",
       "status_changed": "{{title}} at {{company}}: {{from}} → {{to}}",
-      "deleted": "Deleted application: {{title}} at {{company}}"
+      "deleted": "Deleted application: {{title}} at {{company}}",
+      "cv_set": "Recorded the CV used for {{title}} at {{company}}"
     },
     "email": {
       "sent": "Email sent to {{to}}: {{subject}}",
@@ -36,12 +43,16 @@
       "applied": "Applied via auto-apply: {{title}} at {{company}}",
       "decided": "Reviewed auto-apply jobs: {{approved}} approved, {{rejected}} rejected"
     },
-    "agent": { "tool_call": "Agent used {{tool}}" },
+    "agent": {
+      "tool_call": "Agent used {{tool}}"
+    },
     "access": {
       "key_created": "MCP key created: {{name}} ({{scope}})",
       "key_revoked": "MCP key revoked: {{name}}"
     },
-    "settings": { "ai_updated": "AI settings updated" }
+    "settings": {
+      "ai_updated": "AI settings updated"
+    }
   },
   "emails": {
     "to": "To {{who}}",
@@ -59,6 +70,11 @@
       "failed": "Failed",
       "draft": "Drafts"
     },
-    "status": { "sent": "Sent", "received": "Reply", "failed": "Failed", "draft": "Draft" }
+    "status": {
+      "sent": "Sent",
+      "received": "Reply",
+      "failed": "Failed",
+      "draft": "Draft"
+    }
   }
 }

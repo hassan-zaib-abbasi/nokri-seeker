@@ -46,7 +46,7 @@ const CVStudioPage = () => {
           <BuildPanel />
         </Tabs.Panel>
         <Tabs.Panel value="ats">
-          <AtsPanel initial={initial} />
+          <AtsPanel initial={initial} documentId={params.get('document')} />
         </Tabs.Panel>
         {ai && (
           <Tabs.Panel value="tailor">

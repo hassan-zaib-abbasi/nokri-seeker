@@ -235,7 +235,19 @@ class ApplicationsService:
         self, user_id: str, application_id: str, data: UpdateApplication
     ) -> ApplicationView:
         changes = data.model_dump(exclude_none=True, mode="json")
-        return _view(await self._repository.update(user_id, application_id, changes))
+        doc = await self._repository.update(user_id, application_id, changes)
+        if "cv_document_id" in changes:
+            await self._log(
+                user_id,
+                "application.cv_set",
+                application_id,
+                {
+                    "title": doc["job"].get("title"),
+                    "company": doc["job"].get("company"),
+                    "cv_document_id": changes["cv_document_id"],
+                },
+            )
+        return _view(doc)
 
     async def set_status(
         self,

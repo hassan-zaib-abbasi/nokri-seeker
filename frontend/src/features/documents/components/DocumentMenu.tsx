@@ -6,6 +6,7 @@ import {
   IconEye,
   IconFileExport,
   IconPencil,
+  IconScan,
   IconTrash,
   IconUpload,
 } from '@tabler/icons-react';
@@ -117,6 +118,14 @@ export const DocumentMenu = ({
         >
           {t('actions.download')}
         </Menu.Item>
+        {doc.kind === 'cv' && (
+          <Menu.Item
+            leftSection={<IconScan size={16} />}
+            onClick={() => void navigate(`${paths.cvStudio}?tab=ats&document=${doc.id}`)}
+          >
+            {t('actions.atsCheck')}
+          </Menu.Item>
+        )}
         <Menu.Item leftSection={<IconPencil size={16} />} onClick={openRename}>
           {t('actions.rename')}
         </Menu.Item>
