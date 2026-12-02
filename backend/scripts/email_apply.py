@@ -4,7 +4,7 @@ Usage (from backend/):
     .venv\\Scripts\\python scripts\\email_apply.py --email you@example.com --file job.json [--send]
 
 job.json:
-    {"title", "company", "url"?, "location"?, "work_mode"?, "salary"?, "platform"?,
+    {"title", "company", "url"?, "location"?, "work_mode"?, "salary"?,
      "to": "hr@company.com", "to_name"?, "subject", "body", "cv": "<CV name in Documents>",
      "note"?}
 
@@ -75,7 +75,7 @@ async def _run(email: str, job: dict[str, Any], send: bool) -> None:
                     work_mode=job.get("work_mode"),
                     salary=job.get("salary"),
                 ),
-                platform=job.get("platform", "email"),
+                platform="email",
                 channel=Channel.EMAIL,
                 status=ApplicationStatus.APPLIED,
                 note=job.get("note"),
