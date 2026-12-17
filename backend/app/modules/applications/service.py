@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime, timedelta
+from datetime import date, datetime, time, timedelta, timezone
 from typing import Any
 
 from pydantic import BaseModel, Field
@@ -61,6 +61,21 @@ def _snapshot(job: JobView) -> JobSnapshot:
         salary=salary,
         description=job.description[:8000],
     )
+
+
+DateSpan = tuple[date | None, date | None]
+
+
+def _bounds(applied: DateSpan | None) -> tuple[datetime | None, datetime | None]:
+    """Turn an inclusive (from, to) day range into UTC datetime bounds [start, end)."""
+    if not applied:
+        return None, None
+    first, last = applied
+    start = datetime.combine(first, time.min, tzinfo=timezone.utc) if first else None
+    end = (
+        datetime.combine(last + timedelta(days=1), time.min, tzinfo=timezone.utc) if last else None
+    )
+    return start, end
 
 
 def _view(doc: dict[str, Any]) -> ApplicationView:
@@ -218,9 +233,11 @@ class ApplicationsService:
         text: str | None,
         params: PageParams,
         platforms: list[str] | None = None,
+        applied: DateSpan | None = None,
     ) -> Page[ApplicationView]:
+        start, end = _bounds(applied)
         docs, total = await self._repository.search(
-            user_id, [s.value for s in statuses], text, params, platforms
+            user_id, [s.value for s in statuses], text, params, platforms, start, end
         )
         return Page(
             items=[_view(d) for d in docs],
@@ -233,9 +250,14 @@ class ApplicationsService:
         return await self._repository.counts_by_platform(user_id)
 
     async def board(
-        self, user_id: str, text: str | None, platforms: list[str] | None = None
+        self,
+        user_id: str,
+        text: str | None,
+        platforms: list[str] | None = None,
+        applied: DateSpan | None = None,
     ) -> dict[str, list[ApplicationView]]:
-        docs, _ = await self._repository.search(user_id, [], text, None, platforms)
+        start, end = _bounds(applied)
+        docs, _ = await self._repository.search(user_id, [], text, None, platforms, start, end)
         board: dict[str, list[ApplicationView]] = {s.value: [] for s in ApplicationStatus}
         for doc in docs:
             board[doc["status"]].append(_view(doc))

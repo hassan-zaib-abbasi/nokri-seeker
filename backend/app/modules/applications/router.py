@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Query, Response, status
@@ -61,8 +61,12 @@ async def list_applications(
     statuses: Annotated[list[ApplicationStatus] | None, Query(alias="status")] = None,
     search: Annotated[str | None, Query(max_length=200)] = None,
     platforms: Annotated[list[str] | None, Query(alias="platform", max_length=20)] = None,
+    applied_from: Annotated[date | None, Query()] = None,
+    applied_to: Annotated[date | None, Query()] = None,
 ) -> Page[ApplicationView]:
-    return await service.search(principal.user_id, statuses or [], search, params, platforms)
+    return await service.search(
+        principal.user_id, statuses or [], search, params, platforms, (applied_from, applied_to)
+    )
 
 
 @router.get("/applications/board", response_model=dict[str, list[ApplicationView]])
@@ -71,8 +75,10 @@ async def board(
     service: ServiceDep,
     search: Annotated[str | None, Query(max_length=200)] = None,
     platforms: Annotated[list[str] | None, Query(alias="platform", max_length=20)] = None,
+    applied_from: Annotated[date | None, Query()] = None,
+    applied_to: Annotated[date | None, Query()] = None,
 ) -> dict[str, list[ApplicationView]]:
-    return await service.board(principal.user_id, search, platforms)
+    return await service.board(principal.user_id, search, platforms, (applied_from, applied_to))
 
 
 @router.get("/applications/platforms", response_model=dict[str, int])

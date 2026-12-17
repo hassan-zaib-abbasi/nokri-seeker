@@ -3,6 +3,7 @@
   "subtitle": "Track every application from saved to offer.",
   "search": "Search job or company",
   "filterStatus": "Filter by status",
+  "filterApplied": "Applied between",
   "empty": "No applications yet. Track one from a job or add it manually.",
   "views": {
     "board": "Board",

@@ -71,8 +71,18 @@ class ApplicationsRepository:
         text: str | None,
         params: PageParams | None,
         platforms: list[str] | None = None,
+        applied_from: datetime | None = None,
+        applied_to: datetime | None = None,
     ) -> tuple[list[Document], int]:
         query: Document = {"user_id": user_id}
+        if applied_from or applied_to:
+            # applied_to is exclusive; callers pass the day after the last day they want.
+            span: Document = {}
+            if applied_from:
+                span["$gte"] = applied_from
+            if applied_to:
+                span["$lt"] = applied_to
+            query["applied_at"] = span
         if statuses:
             query["status"] = {"$in": statuses}
         if platforms:

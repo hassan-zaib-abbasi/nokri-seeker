@@ -75,7 +75,9 @@ async def test_board_search_and_privacy(
 
 
 async def test_track_from_job_uses_snapshot_and_score(
-    client: httpx.AsyncClient, app: FastAPI, profile_user: Account  # noqa: F811
+    client: httpx.AsyncClient,
+    app: FastAPI,
+    profile_user: Account,  # noqa: F811
 ) -> None:
     token = await login(client, profile_user)
     items = (
@@ -144,3 +146,32 @@ async def test_every_status_is_accepted(
     token = await login(client, user_account)
     created = await _create(client, token, status=status)
     assert created["status"] == status
+
+
+async def test_filter_by_applied_date(client: httpx.AsyncClient, user_account: Account) -> None:
+    token = await login(client, user_account)
+    await _create(client, token)
+    today = datetime.now(timezone.utc).date()
+    day = timedelta(days=1)
+
+    async def count(**params: str) -> int:
+        listing = await client.get("/applications", params=params, headers=bearer(token))
+        assert listing.status_code == 200, listing.text
+        return int(listing.json()["total"])
+
+    assert await count() == 1
+    assert await count(applied_from=today.isoformat(), applied_to=today.isoformat()) == 1
+    assert await count(applied_to=(today - day).isoformat()) == 0, (
+        "to-date is inclusive of that day only"
+    )
+    assert await count(applied_from=(today + day).isoformat()) == 0
+    board = await client.get(
+        "/applications/board",
+        params={"applied_from": (today + day).isoformat()},
+        headers=bearer(token),
+    )
+    assert sum(len(v) for v in board.json().values()) == 0
+    bad = await client.get(
+        "/applications", params={"applied_from": "17-12-2026"}, headers=bearer(token)
+    )
+    assert bad.status_code == 422

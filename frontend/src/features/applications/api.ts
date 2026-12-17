@@ -72,13 +72,29 @@ export const usePlatformCounts = () =>
     queryFn: async () => (await http.get<Record<string, number>>('/applications/platforms')).data,
   });
 
-export const useBoard = (search: string, platform: string | null = null) =>
+/** Inclusive applied-date range as YYYY-MM-DD strings; either end may be open. */
+export type AppliedRange = [string | null, string | null];
+
+const appliedParams = (applied: AppliedRange) => ({
+  applied_from: applied[0] ?? undefined,
+  applied_to: applied[1] ?? undefined,
+});
+
+export const useBoard = (
+  search: string,
+  platform: string | null = null,
+  applied: AppliedRange = [null, null],
+) =>
   useQuery({
-    queryKey: [...KEY, 'board', search, platform],
+    queryKey: [...KEY, 'board', search, platform, applied],
     queryFn: async () =>
       (
         await http.get<Record<ApplicationStatus, Application[]>>('/applications/board', {
-          params: { search: search || undefined, platform: platform ?? undefined },
+          params: {
+            search: search || undefined,
+            platform: platform ?? undefined,
+            ...appliedParams(applied),
+          },
         })
       ).data,
     placeholderData: keepPreviousData,
@@ -89,9 +105,10 @@ export const useApplicationList = (
   statuses: ApplicationStatus[],
   page: number,
   platform: string | null = null,
+  applied: AppliedRange = [null, null],
 ) =>
   useQuery({
-    queryKey: [...KEY, 'list', search, statuses, page, platform],
+    queryKey: [...KEY, 'list', search, statuses, page, platform, applied],
     queryFn: async () =>
       (
         await http.get<Page<Application>>('/applications', {
@@ -99,6 +116,7 @@ export const useApplicationList = (
             search: search || undefined,
             status: statuses.length ? statuses : undefined,
             platform: platform ?? undefined,
+            ...appliedParams(applied),
             page,
           },
           paramsSerializer: { indexes: null },

@@ -12,8 +12,15 @@ import {
   Text,
   TextInput,
 } from '@mantine/core';
+import { DatePickerInput } from '@mantine/dates';
 import { useDebouncedValue, useDisclosure } from '@mantine/hooks';
-import { IconFileTypeDocx, IconFileTypePdf, IconPlus, IconSearch } from '@tabler/icons-react';
+import {
+  IconCalendar,
+  IconFileTypeDocx,
+  IconFileTypePdf,
+  IconPlus,
+  IconSearch,
+} from '@tabler/icons-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
@@ -29,6 +36,7 @@ import {
   useApplicationList,
   useBoard,
   usePlatformCounts,
+  type AppliedRange,
   type ApplicationStatus,
 } from '../api';
 import { ApplicationDrawer } from '../components/ApplicationDrawer';
@@ -43,6 +51,7 @@ const ApplicationsPage = () => {
   const [search, setSearch] = useState('');
   const [debounced] = useDebouncedValue(search, 300);
   const [statuses, setStatuses] = useState<ApplicationStatus[]>([]);
+  const [applied, setApplied] = useState<AppliedRange>([null, null]);
   const [page, setPage] = useState(1);
   const [openId, setOpenId] = useState<string | null>(null);
   const [newOpened, newModal] = useDisclosure();
@@ -58,9 +67,9 @@ const ApplicationsPage = () => {
   const platforms = usePlatformCounts();
   const platformEntries = Object.entries(platforms.data ?? {}).sort((a, b) => b[1] - a[1]);
   const allCount = platformEntries.reduce((sum, [, n]) => sum + n, 0);
-  const board = useBoard(debounced, platform);
+  const board = useBoard(debounced, platform, applied);
   const cvs = useCvOptions();
-  const list = useApplicationList(debounced, statuses, page, platform);
+  const list = useApplicationList(debounced, statuses, page, platform, applied);
   const totalPages = list.data ? Math.ceil(list.data.total / list.data.page_size) : 0;
 
   const exportAs = (format: 'pdf' | 'docx') => {
@@ -111,6 +120,19 @@ const ApplicationsPage = () => {
           value={search}
           onChange={(e) => setSearch(e.currentTarget.value)}
           w={280}
+        />
+        <DatePickerInput
+          type="range"
+          allowSingleDateInRange
+          clearable
+          placeholder={t('filterApplied')}
+          leftSection={<IconCalendar size={16} />}
+          value={applied}
+          onChange={(value) => {
+            setApplied([value[0] ?? null, value[1] ?? null]);
+            setPage(1);
+          }}
+          w={260}
         />
         {view === 'list' && (
           <MultiSelect
