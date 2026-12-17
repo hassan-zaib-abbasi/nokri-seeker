@@ -10,7 +10,15 @@ from app.core.errors import ConflictError, NotFoundError
 from app.core.pagination import PageParams
 from app.core.repository import MongoRepository, OwnedRepository, to_object_id
 from app.modules.documents.models import DocumentDocument, TemplateDocument
-from app.modules.documents.public import DocumentKind, TemplateKind
+from app.modules.documents.public import DocumentKind, DocumentSort, TemplateKind
+
+_SORT_FIELDS = {
+    DocumentSort.NAME: "name",
+    DocumentSort.KIND: "kind",
+    DocumentSort.VERSION: "version",
+    DocumentSort.SIZE: "size",
+    DocumentSort.UPDATED: "updated_at",
+}
 
 
 class DocumentsRepository(OwnedRepository[DocumentDocument]):
@@ -18,14 +26,26 @@ class DocumentsRepository(OwnedRepository[DocumentDocument]):
     model = DocumentDocument
 
     async def list_latest(
-        self, owner_id: str, kind: DocumentKind | None, search: str | None, params: PageParams
+        self,
+        owner_id: str,
+        kind: DocumentKind | None,
+        search: str | None,
+        params: PageParams,
+        sort: DocumentSort = DocumentSort.UPDATED,
+        descending: bool = True,
     ) -> tuple[list[DocumentDocument], int]:
         query: Document = {"is_latest": True}
         if kind:
             query["kind"] = kind.value
         if search:
             query["name"] = {"$regex": re.escape(search), "$options": "i"}
-        return await self.list_owned(owner_id, params, query, [("updated_at", DESCENDING)])
+        field = _SORT_FIELDS[sort]
+        direction = DESCENDING if descending else ASCENDING
+        # _id breaks ties so paging stays stable when values repeat (same kind, version...).
+        order = [(field, direction), ("_id", direction)]
+        # Strength 2 compares case-insensitively, so "alpha" sorts before "Beta".
+        collation = {"locale": "en", "strength": 2} if sort is DocumentSort.NAME else None
+        return await self.list_owned(owner_id, params, query, order, collation)
 
     async def versions(self, owner_id: str, group_id: str) -> list[DocumentDocument]:
         cursor = self.collection.find(self._scoped(owner_id, {"group_id": group_id})).sort(

@@ -42,9 +42,14 @@ class MongoRepository(Generic[ModelT]):
         return self._to_model(await self.collection.find_one(query))
 
     async def _find_page(
-        self, query: Document, params: PageParams, sort: list[tuple[str, int]]
+        self,
+        query: Document,
+        params: PageParams,
+        sort: list[tuple[str, int]],
+        collation: Document | None = None,
     ) -> tuple[list[ModelT], int]:
-        cursor = self.collection.find(query).sort(sort).skip(params.skip).limit(params.page_size)
+        cursor = self.collection.find(query, collation=collation)
+        cursor = cursor.sort(sort).skip(params.skip).limit(params.page_size)
         docs = await cursor.to_list(length=params.page_size)
         total = await self.collection.count_documents(query)
         return [self.model.model_validate(doc) for doc in docs], total
@@ -74,8 +79,11 @@ class OwnedRepository(MongoRepository[ModelT]):
         params: PageParams,
         query: Document | None = None,
         sort: list[tuple[str, int]] | None = None,
+        collation: Document | None = None,
     ) -> tuple[list[ModelT], int]:
-        return await self._find_page(self._scoped(owner_id, query), params, sort or [("_id", -1)])
+        return await self._find_page(
+            self._scoped(owner_id, query), params, sort or [("_id", -1)], collation
+        )
 
     async def insert_owned(self, owner_id: str, data: Document) -> ModelT:
         return await self._insert(self._scoped(owner_id, data))

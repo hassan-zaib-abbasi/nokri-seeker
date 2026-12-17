@@ -1,4 +1,4 @@
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, File, Form, Query, Response, UploadFile, status
 from pydantic import BaseModel, Field
@@ -9,7 +9,7 @@ from app.core.container import provide
 from app.core.pagination import Page, PageParamsDep
 from app.core.rate_limit import rate_limit
 from app.modules.documents.http import file_response, read_limited
-from app.modules.documents.public import DocumentKind, DocumentView
+from app.modules.documents.public import DocumentKind, DocumentSort, DocumentView
 from app.modules.documents.service import DocumentsService
 from app.modules.documents.toolkit.models import ParsedDocument
 
@@ -62,8 +62,12 @@ async def list_documents(
     params: PageParamsDep,
     kind: Annotated[DocumentKind | None, Query()] = None,
     search: Annotated[str | None, Query(max_length=200)] = None,
+    sort: Annotated[DocumentSort, Query()] = DocumentSort.UPDATED,
+    order: Annotated[Literal["asc", "desc"], Query()] = "desc",
 ) -> Page[DocumentView]:
-    return await documents.search(principal.user_id, kind, search, params)
+    return await documents.search(
+        principal.user_id, kind, search, params, sort, descending=order == "desc"
+    )
 
 
 @router.get("/{document_id}", response_model=DocumentDetail)

@@ -15,6 +15,14 @@ class DocumentKind(str, Enum):
     OTHER = "other"
 
 
+class DocumentSort(str, Enum):
+    NAME = "name"
+    KIND = "kind"
+    VERSION = "version"
+    SIZE = "size"
+    UPDATED = "updated"
+
+
 class DocumentSource(str, Enum):
     UPLOAD = "upload"
     GENERATED = "generated"

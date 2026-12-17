@@ -33,9 +33,13 @@ export interface ParsedDocument {
   ocr_used: boolean;
 }
 
+export type DocumentSort = 'name' | 'kind' | 'version' | 'size' | 'updated';
+
 export interface DocumentQuery extends PageQuery {
   kind?: DocumentKind;
   search?: string;
+  sort?: DocumentSort;
+  order?: 'asc' | 'desc';
 }
 
 export const documentContentUrl = (id: string) => `/documents/${id}/content`;

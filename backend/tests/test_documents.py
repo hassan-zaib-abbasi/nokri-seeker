@@ -89,6 +89,26 @@ async def test_upload_parses_sections_and_supports_versions(
     assert listing["items"][0]["version"] == 1, "previous version is promoted to latest"
 
 
+async def test_listing_sorts_by_requested_column(
+    client: httpx.AsyncClient, user_account: Account
+) -> None:
+    token = await login(client, user_account)
+    for name, body in (("Beta.txt", b"bb"), ("alpha.txt", b"a"), ("Gamma.txt", b"ccc")):
+        assert (await _upload(client, token, name, body)).status_code == 201
+
+    async def names(**query: str) -> list[str]:
+        listing = await client.get("/documents", params=query, headers=bearer(token))
+        assert listing.status_code == 200, listing.text
+        return [d["name"] for d in listing.json()["items"]]
+
+    assert await names() == ["Gamma", "alpha", "Beta"], "newest first by default"
+    assert await names(sort="size", order="asc") == ["alpha", "Beta", "Gamma"]
+    assert await names(sort="size", order="desc") == ["Gamma", "Beta", "alpha"]
+    assert await names(sort="name", order="asc") == ["alpha", "Beta", "Gamma"]
+    bad = await client.get("/documents", params={"sort": "storage_key"}, headers=bearer(token))
+    assert bad.status_code == 422
+
+
 async def test_documents_are_private_to_their_owner(
     client: httpx.AsyncClient, user_account: Account, admin_account: Account
 ) -> None:

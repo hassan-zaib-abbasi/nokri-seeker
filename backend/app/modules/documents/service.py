@@ -10,6 +10,7 @@ from app.modules.documents.events import DOCUMENT_STORED
 from app.modules.documents.models import DocumentDocument
 from app.modules.documents.public import (
     DocumentKind,
+    DocumentSort,
     DocumentSource,
     DocumentView,
     StoredFile,
@@ -129,9 +130,17 @@ class DocumentsService:
         return parsed, None
 
     async def search(
-        self, user_id: str, kind: DocumentKind | None, search: str | None, params: PageParams
+        self,
+        user_id: str,
+        kind: DocumentKind | None,
+        search: str | None,
+        params: PageParams,
+        sort: DocumentSort = DocumentSort.UPDATED,
+        descending: bool = True,
     ) -> Page[DocumentView]:
-        docs, total = await self._repository.list_latest(user_id, kind, search, params)
+        docs, total = await self._repository.list_latest(
+            user_id, kind, search, params, sort, descending
+        )
         return Page(
             items=[_view(d) for d in docs],
             total=total,

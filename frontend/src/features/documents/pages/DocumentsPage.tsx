@@ -10,10 +10,18 @@ import {
   Text,
   TextInput,
   ThemeIcon,
+  UnstyledButton,
 } from '@mantine/core';
 import { useDebouncedValue, useDisclosure } from '@mantine/hooks';
-import { IconFileText, IconSearch, IconUpload } from '@tabler/icons-react';
-import { useState } from 'react';
+import {
+  IconChevronDown,
+  IconChevronUp,
+  IconFileText,
+  IconSearch,
+  IconSelector,
+  IconUpload,
+} from '@tabler/icons-react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { formatBytes } from '@/shared/files/download';
@@ -21,11 +29,44 @@ import { formatDateTime } from '@/shared/lib/format';
 import { paths } from '@/shared/routing/paths';
 import { ErrorAlert } from '@/shared/ui/ErrorAlert';
 import { PageHeader } from '@/shared/ui/PageHeader';
-import { DOCUMENT_KINDS, useDocuments, type DocumentItem, type DocumentKind } from '../api';
+import {
+  DOCUMENT_KINDS,
+  useDocuments,
+  type DocumentItem,
+  type DocumentKind,
+  type DocumentSort,
+} from '../api';
 import { DocumentMenu } from '../components/DocumentMenu';
 import { UploadModal } from '../components/UploadModal';
 
 const ALL = 'all';
+
+type Order = 'asc' | 'desc';
+
+interface SortHeaderProps {
+  column: DocumentSort;
+  sort: DocumentSort;
+  order: Order;
+  onSort: (column: DocumentSort) => void;
+  children: ReactNode;
+}
+
+const SortHeader = ({ column, sort, order, onSort, children }: SortHeaderProps) => {
+  const active = column === sort;
+  const Icon = !active ? IconSelector : order === 'asc' ? IconChevronUp : IconChevronDown;
+  return (
+    <Table.Th aria-sort={active ? (order === 'asc' ? 'ascending' : 'descending') : 'none'}>
+      <UnstyledButton onClick={() => onSort(column)}>
+        <Group gap={4} wrap="nowrap">
+          <Text fw={700} size="sm">
+            {children}
+          </Text>
+          <Icon size={14} stroke={1.5} />
+        </Group>
+      </UnstyledButton>
+    </Table.Th>
+  );
+};
 
 const DocumentsPage = () => {
   const { t } = useTranslation('documents');
@@ -36,11 +77,27 @@ const DocumentsPage = () => {
   const [search, setSearch] = useState('');
   const [debounced] = useDebouncedValue(search, 300);
   const [page, setPage] = useState(1);
+  const [sort, setSort] = useState<DocumentSort>('updated');
+  const [order, setOrder] = useState<Order>('desc');
   const documents = useDocuments({
     page,
     kind: kind === ALL ? undefined : (kind as DocumentKind),
     search: debounced || undefined,
+    sort,
+    order,
   });
+
+  // Same column flips direction; a new column starts A-Z / smallest first, except dates newest first.
+  const onSort = (column: DocumentSort) => {
+    if (column === sort) {
+      setOrder(order === 'asc' ? 'desc' : 'asc');
+    } else {
+      setSort(column);
+      setOrder(column === 'updated' ? 'desc' : 'asc');
+    }
+    setPage(1);
+  };
+  const sortProps = { sort, order, onSort };
   const totalPages = documents.data
     ? Math.ceil(documents.data.total / documents.data.page_size)
     : 0;
@@ -90,11 +147,21 @@ const DocumentsPage = () => {
           <Table highlightOnHover verticalSpacing="sm">
             <Table.Thead>
               <Table.Tr>
-                <Table.Th>{t('fields.name')}</Table.Th>
-                <Table.Th>{t('fields.kind')}</Table.Th>
-                <Table.Th>{t('fields.version')}</Table.Th>
-                <Table.Th>{t('fields.size')}</Table.Th>
-                <Table.Th>{t('fields.updated')}</Table.Th>
+                <SortHeader column="name" {...sortProps}>
+                  {t('fields.name')}
+                </SortHeader>
+                <SortHeader column="kind" {...sortProps}>
+                  {t('fields.kind')}
+                </SortHeader>
+                <SortHeader column="version" {...sortProps}>
+                  {t('fields.version')}
+                </SortHeader>
+                <SortHeader column="size" {...sortProps}>
+                  {t('fields.size')}
+                </SortHeader>
+                <SortHeader column="updated" {...sortProps}>
+                  {t('fields.updated')}
+                </SortHeader>
                 <Table.Th w={48} />
               </Table.Tr>
             </Table.Thead>
